@@ -713,15 +713,31 @@
       xs[i] = val;
     }
 
+    var vec = xs;
+    if (m.pca_components && m.pca_mean) {
+      var nComp = m.pca_components.length;
+      var xp = new Float64Array(nComp);
+      for (var cIdx = 0; cIdx < nComp; cIdx++) {
+        var sum = 0;
+        var comp = m.pca_components[cIdx];
+        for (var fIdx = 0; fIdx < nFeat; fIdx++) {
+          sum += (xs[fIdx] - m.pca_mean[fIdx]) * comp[fIdx];
+        }
+        xp[cIdx] = sum;
+      }
+      vec = xp;
+    }
+
     var svs = m.svm_support_vectors;
     var nSv = svs.length;
+    var dim = vec.length;
     var k = new Float64Array(nSv);
     var g = m.svm_gamma;
     for (var sIdx = 0; sIdx < nSv; sIdx++) {
       var d2 = 0;
       var sv = svs[sIdx];
-      for (var f = 0; f < nFeat; f++) {
-        var diff = xs[f] - sv[f];
+      for (var f = 0; f < dim; f++) {
+        var diff = vec[f] - sv[f];
         d2 += diff * diff;
       }
       k[sIdx] = Math.exp(-g * d2);
@@ -774,8 +790,8 @@
     }
 
     var scoresMap = {};
-    m.classes.forEach(function (clsName, cIdx) {
-      scoresMap[String(clsName).toLowerCase()] = Math.round((expVals[cIdx] / expSum) * 1000) / 10;
+    m.classes.forEach(function (clsName, cIdx2) {
+      scoresMap[String(clsName).toLowerCase()] = Math.round((expVals[cIdx2] / expSum) * 1000) / 10;
     });
 
     var topKey = String(m.classes[bestIdx]).toLowerCase();
@@ -908,6 +924,7 @@
       lw: lw,
       fc: fc,
       jc: jc,
+      features26: features26,
       ratios: {
         lengthToWidth: lw.toFixed(2) + ' : 1',
         forehead: Math.round((bandF.w / maxW) * 100) + '%',
@@ -984,7 +1001,7 @@
                   guides: mpResult.guides,
                   pcvkMetrics: svmPred
                     ? {
-                        modelName: 'SVM RBF (C=200, γ=0.005) · 26 Fitur',
+                        modelName: 'SVM RBF (C=500, γ=0.001) · 26 Fitur',
                         hairlineMethod: '3 Titik Hairline'
                       }
                     : undefined,
