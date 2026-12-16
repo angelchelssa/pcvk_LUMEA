@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF0F5"/>
+      <stop offset="100%" stop-color="#FFE4EE"/>
+    </linearGradient>
+    <linearGradient id="faceFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#FFD6E8" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" rx="28" fill="url(#cardGrad)"/>
+  <rect x="20" y="20" width="760" height="560" rx="20" stroke="#E6C8D5" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <!-- Top Editorial Header -->
+  <text x="48" y="64" font-family="Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="1.8" fill="#B8296B">PEMETAAN PROPORSI WAJAH</text>
+  <text x="48" y="96" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="700" fill="#272326">5 Struktur Geometris Utama</text>
+
+  <!-- Row 1: Heart, Oblong, Oval -->
+  <!-- 1. Heart -->
+  <g transform="translate(88, 138)">
+    <rect x="0" y="0" width="184" height="190" rx="18" fill="#FFFFFF" stroke="#E6C8D5" stroke-width="1.2"/>
+    <path d="M92 32 C62 32 48 56 50 86 C52 114 78 134 92 142 C106 134 132 114 134 86 C136 56 122 32 92 32 Z" fill="url(#faceFill)" stroke="#272326" stroke-width="2.2"/>
+    <line x1="56" y1="62" x2="128" y2="62" stroke="#B8296B" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="52" y1="88" x2="132" y2="88" stroke="#FF94C8" stroke-width="1.6"/>
+    <line x1="72" y1="118" x2="112" y2="118" stroke="#B8296B" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <circle cx="56" cy="62" r="2.8" fill="#B8296B"/><circle cx="128" cy="62" r="2.8" fill="#B8296B"/>
+    <circle cx="52" cy="88" r="2.8" fill="#B8296B"/><circle cx="132" cy="88" r="2.8" fill="#B8296B"/>
+    <text x="92" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#272326">01 · Heart</text>
+  </g>
+
+  <!-- 2. Oblong -->
+  <g transform="translate(308, 138)">
+    <rect x="0" y="0" width="184" height="190" rx="18" fill="#FFFFFF" stroke="#E6C8D5" stroke-width="1.2"/>
+    <rect x="57" y="26" width="70" height="118" rx="33" fill="url(#faceFill)" stroke="#272326" stroke-width="2.2"/>
+    <line x1="92" y1="26" x2="92" y2="144" stroke="#FF94C8" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="59" y1="58" x2="125" y2="58" stroke="#B8296B" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="57" y1="85" x2="127" y2="85" stroke="#FF94C8" stroke-width="1.6"/>
+    <line x1="60" y1="114" x2="124" y2="114" stroke="#B8296B" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text x="92" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#272326">02 · Oblong</text>
+  </g>
+
+  <!-- 3. Oval -->
+  <g transform="translate(528, 138)">
+    <rect x="0" y="0" width="184" height="190" rx="18" fill="#272326"/>
+    <ellipse cx="92" cy="86" rx="40" ry="56" fill="#FF94C8" fill-opacity="0.2" stroke="#FF94C8" stroke-width="2.4"/>
+    <line x1="92" y1="30" x2="92" y2="142" stroke="#FFD6E8" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="57" y1="60" x2="127" y2="60" stroke="#FFD6E8" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="52" y1="86" x2="132" y2="86" stroke="#FF94C8" stroke-width="1.8"/>
+    <line x1="62" y1="114" x2="122" y2="114" stroke="#FFD6E8" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <circle cx="52" cy="86" r="3" fill="#FF94C8"/><circle cx="132" cy="86" r="3" fill="#FF94C8"/>
+    <text x="92" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FF94C8">03 · Oval</text>
+  </g>
+
+  <!-- Row 2: Round, Square + Ratio Legend -->
+  <!-- 4. Round -->
+  <g transform="translate(88, 356)">
+    <rect x="0" y="0" width="184" height="190" rx="18" fill="#FFFFFF" stroke="#E6C8D5" stroke-width="1.2"/>
+    <circle cx="92" cy="86" r="50" fill="url(#faceFill)" stroke="#272326" stroke-width="2.2"/>
+    <line x1="42" y1="86" x2="142" y2="86" stroke="#FF94C8" stroke-width="1.8"/>
+    <line x1="92" y1="36" x2="92" y2="136" stroke="#B8296B" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <circle cx="42" cy="86" r="2.8" fill="#B8296B"/><circle cx="142" cy="86" r="2.8" fill="#B8296B"/>
+    <text x="92" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#272326">04 · Round</text>
+  </g>
+
+  <!-- 5. Square -->
+  <g transform="translate(308, 356)">
+    <rect x="0" y="0" width="184" height="190" rx="18" fill="#FFFFFF" stroke="#E6C8D5" stroke-width="1.2"/>
+    <path d="M50 48 Q50 32 92 32 Q134 32 134 48 L134 114 Q134 134 92 140 Q50 134 50 114 Z" fill="url(#faceFill)" stroke="#272326" stroke-width="2.2"/>
+    <line x1="50" y1="58" x2="134" y2="58" stroke="#B8296B" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="50" y1="86" x2="134" y2="86" stroke="#FF94C8" stroke-width="1.6"/>
+    <line x1="50" y1="116" x2="134" y2="116" stroke="#B8296B" stroke-width="1.6"/>
+    <circle cx="50" cy="116" r="2.8" fill="#B8296B"/><circle cx="134" cy="116" r="2.8" fill="#B8296B"/>
+    <text x="92" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#272326">05 · Square</text>
+  </g>
+
+  <!-- Legend Box -->
+  <g transform="translate(528, 356)">
+    <rect x="0" y="0" width="184" height="190" rx="18" fill="#FFF9FB" stroke="#E6C8D5" stroke-width="1.2"/>
+    <text x="20" y="36" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#B8296B">TITIK PENGUKURAN</text>
+    <circle cx="26" cy="66" r="4" fill="#B8296B"/>
+    <text x="40" y="70" font-family="Inter, sans-serif" font-size="13" fill="#272326">Lebar Dahi</text>
+    <circle cx="26" cy="98" r="4" fill="#FF94C8"/>
+    <text x="40" y="102" font-family="Inter, sans-serif" font-size="13" fill="#272326">Tulang Pipi</text>
+    <circle cx="26" cy="130" r="4" fill="#272326"/>
+    <text x="40" y="134" font-family="Inter, sans-serif" font-size="13" fill="#272326">Garis Rahang</text>
+    <text x="20" y="168" font-family="JetBrains Mono, monospace" font-size="11" fill="#5D5257">Rasio P : L · Geometri</text>
+  </g>
+</svg>

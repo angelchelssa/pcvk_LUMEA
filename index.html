@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — LUMÉA FaceShape Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .font-editorial-serif { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-light-surface via-light-surface-container-low to-accent-plum-container/35 text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-30 pt-4 pb-2 px-4 sm:px-6 lg:px-8 pointer-events-none">
+      <div class="max-w-6xl mx-auto pointer-events-auto rounded-full bg-white/80 backdrop-blur-xl border border-white/80 shadow-[0_8px_32px_rgba(39,35,38,0.08)] px-4 sm:px-6 py-2 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-full shrink-0 pl-1 pr-2 py-0.5">
+          <span class="font-headline text-title-lg tracking-tight text-light-primary font-bold">LUMÉA<span class="text-light-secondary">®</span></span>
+          <span class="hidden sm:inline-block h-5 w-px bg-light-outline-variant" aria-hidden="true"></span>
+          <span class="hidden sm:flex flex-col leading-[1.1] text-[10px] font-label text-light-on-surface-variant">
+            <span class="font-semibold text-light-primary">FaceShape</span>
+            <span>Hairstyle Studio</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden md:flex it
+        
+        ems-center gap-1">
+          <a href="index.html" aria-current="page" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span>Beranda</span>
+          </a>
+          <a href="hasil-analisis.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span>Hasil</span>
+          </a>
+          <a href="tentang-sistem.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">info</span>
+            <span>Tentang</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="analisis-wajah.html" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="font-label text-label-lg">Mulai Analisis</span>
+          </a>
+          <button type="button" id="mobileMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto pointer-events-auto mt-2 rounded-2xl bg-light-surface-container-lowest/95 backdrop-blur-xl border border-light-outline-variant shadow-md px-5 py-4">
+        <nav class="flex flex-col gap-3">
+          <a href="index.html" aria-current="page" class="font-label text-label-lg text-light-primary py-2">Beranda</a>
+          <a href="analisis-wajah.html" class="font-label text-label-lg text-light-on-surface-variant py-2">Analisis Wajah</a>
+          <a href="hasil-analisis.html" class="font-label text-label-lg text-light-on-surface-variant py-2">Hasil Analisis</a>
+          <a href="tentang-sistem.html" class="font-label text-label-lg text-light-on-surface-variant py-2">Tentang</a>
+          <a href="analisis-wajah.html" class="inline-flex items-center justify-center px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg mt-2">Mulai Analisis</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Soft Black & Pink Editorial Hero Showcase -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14 lg:pb-20">
+        <div class="relative rounded-xl overflow-hidden bg-dark-surface text-dark-on-surface shadow-lg min-h-[520px] lg:min-h-[580px] flex flex-col justify-between p-8 sm:p-12 lg:p-14 border border-dark-outline-variant">
+          <img src="ml_backend/cleaned_dataset/heart/img_no_26.jpg" data-fallback="portrait" data-fallback-label="LUMÉA · FaceShape Studio" alt="Potret dataset wajah untuk analisis proporsi bentuk wajah" class="absolute inset-0 w-full h-full object-cover object-top opacity-55">
+          <div class="absolute inset-0 bg-gradient-to-r from-dark-surface via-dark-surface/85 to-dark-surface/30" aria-hidden="true"></div>
+
+          <div class="relative z-10 flex items-center justify-between gap-4">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-surface-container/85 backdrop-blur-md border border-dark-outline-variant text-dark-primary">
+              <span class="font-label text-label-sm">Klasifikasi Bentuk Wajah &amp; Gaya Rambut</span>
+            </span>
+            <span class="hidden sm:inline-flex font-mono text-mono-md text-dark-primary bg-dark-surface/75 backdrop-blur-sm border border-dark-outline-variant px-3 py-1 rounded-full tabular-nums">LUMÉA · STUDIO 2026</span>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mt-12">
+            <div class="lg:col-span-7 flex flex-col items-start gap-6">
+              <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-dark-on-surface text-balance">
+                Temukan Bentuk Wajahmu, Temukan <span class="font-editorial-serif text-dark-primary">Gaya Rambut</span> Terbaikmu.
+              </h1>
+              <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+                FaceShape membantu mengenali proporsi bentuk wajah Anda secara presisi melalui pengolahan citra, lalu menyajikan rekomendasi potongan rambut yang paling harmonis.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 pt-1">
+                <a href="analisis-wajah.html" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-dark-primary text-dark-on-primary shadow-md hover:bg-dark-secondary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">face_retouching_natural</span>
+                  <span class="font-label text-label-lg">Mulai Analisis Sekarang</span>
+                </a>
+                <a href="tentang-sistem.html" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-dark-surface-container/85 backdrop-blur-md text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                  <span class="font-label text-label-lg">Pelajari Sistem</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex lg:justify-end">
+              <div class="w-full max-w-xs rounded-lg bg-dark-surface-container/85 backdrop-blur-xl border border-dark-outline-variant p-4 flex flex-col gap-3">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">5 Kategori Terstandar</span>
+                <p class="font-mono text-mono-md text-dark-primary tabular-nums">Heart · Oblong · Oval · Round · Square</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Statement & 3-Step Overview -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+        <div class="max-w-4xl mx-auto text-center mb-16">
+          <span class="font-label text-label-sm text-light-secondary block mb-4">Tentang FaceShape</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary text-balance">
+            “Kami tidak sekadar melihat <span class="font-editorial-serif text-light-secondary">bentuk wajah</span>, kami membaca harmoni <span class="font-editorial-serif text-light-secondary">proporsi</span> dan karakter alami Anda.”
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5">
+            <img src="assets/face-shapes-diagram.svg" alt="Ilustrasi lima kategori bentuk wajah dengan garis pemetaan proporsi" class="w-full aspect-[4/3] object-cover rounded-2xl shadow-sm border border-light-outline-variant/50">
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6 items-start">
+            <article class="flex flex-col pt-4 border-t border-light-secondary/45 gap-2">
+              <span class="font-mono text-mono-md text-light-secondary">01 · Unggah</span>
+              <h3 class="font-title text-title-md text-light-primary">Unggah Foto</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Foto wajah menghadap depan dengan cahaya merata.
+              </p>
+            </article>
+
+            <article class="flex flex-col pt-4 border-t border-light-secondary/45 gap-2">
+              <span class="font-mono text-mono-md text-light-secondary">02 · Analisis</span>
+              <h3 class="font-title text-title-md text-light-primary">Analisis Rasio</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Mengukur proporsi dahi, tulang pipi, dan rahang.
+              </p>
+            </article>
+
+            <article class="flex flex-col pt-4 border-t border-light-secondary/45 gap-2">
+              <span class="font-mono text-mono-md text-light-secondary">03 · Hasil</span>
+              <h3 class="font-title text-title-md text-light-primary">Rekomendasi</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Potongan rambut terbaik yang paling serasi.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Black & Pink Contrast Section: Lima Kategori Bentuk Wajah -->
+      <section class="bg-dark-surface text-dark-on-surface py-16 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div class="lg:col-span-5 flex flex-col gap-6">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
+                Lima Kategori <span class="font-editorial-serif text-dark-primary">Bentuk Wajah</span>
+              </h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Sistem klasifikasi FaceShape mengelompokkan struktur wajah ke dalam lima kategori utama sebagai dasar penentuan gaya rambut.
+              </p>
+              <div>
+                <a href="tentang-sistem.html" class="inline-flex items-center gap-2 font-label text-label-lg text-dark-primary hover:text-dark-secondary transition-colors">
+                  <span>Pelajari Detail Kategori</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col">
+
+              <div class="divide-y divide-dark-outline-variant border-y border-dark-outline-variant">
+                <a href="hasil-analisis.html?shape=Heart" class="group py-5 flex items-start justify-between gap-4 hover:bg-dark-surface-container-low/60 px-3 -mx-3 rounded-lg transition-colors duration-state-change">
+                  <div>
+                    <h3 class="font-title text-title-lg text-dark-on-surface group-hover:text-dark-primary transition-colors">Hati (Heart)</h3>
+                    <p class="font-body text-body-md text-dark-on-surface-variant mt-1">Dahi dan tulang pipi lebih lebar dengan garis dagu meruncing lembut.</p>
+                  </div>
+                  <span class="font-mono text-mono-md text-dark-primary shrink-0">01</span>
+                </a>
+
+                <a href="hasil-analisis.html?shape=Oblong" class="group py-5 flex items-start justify-between gap-4 hover:bg-dark-surface-container-low/60 px-3 -mx-3 rounded-lg transition-colors duration-state-change">
+                  <div>
+                    <h3 class="font-title text-title-lg text-dark-on-surface group-hover:text-dark-primary transition-colors">Lonjong (Oblong)</h3>
+                    <p class="font-body text-body-md text-dark-on-surface-variant mt-1">Wajah memanjang dengan lebar dahi, pipi, dan rahang yang sejajar.</p>
+                  </div>
+                  <span class="font-mono text-mono-md text-dark-primary shrink-0">02</span>
+                </a>
+
+                <a href="hasil-analisis.html?shape=Oval" class="group py-5 flex items-start justify-between gap-4 hover:bg-dark-surface-container-low/60 px-3 -mx-3 rounded-lg transition-colors duration-state-change">
+                  <div>
+                    <h3 class="font-title text-title-lg text-dark-on-surface group-hover:text-dark-primary transition-colors">Oval (Oval)</h3>
+                    <p class="font-body text-body-md text-dark-on-surface-variant mt-1">Proporsi panjang dan lebar seimbang dengan lengkung rahang halus.</p>
+                  </div>
+                  <span class="font-mono text-mono-md text-dark-primary shrink-0">03</span>
+                </a>
+
+                <a href="hasil-analisis.html?shape=Round" class="group py-5 flex items-start justify-between gap-4 hover:bg-dark-surface-container-low/60 px-3 -mx-3 rounded-lg transition-colors duration-state-change">
+                  <div>
+                    <h3 class="font-title text-title-lg text-dark-on-surface group-hover:text-dark-primary transition-colors">Bulat (Round)</h3>
+                    <p class="font-body text-body-md text-dark-on-surface-variant mt-1">Lebar tulang pipi hampir setara panjang wajah tanpa sudut tajam.</p>
+                  </div>
+                  <span class="font-mono text-mono-md text-dark-primary shrink-0">04</span>
+                </a>
+
+                <a href="hasil-analisis.html?shape=Square" class="group py-5 flex items-start justify-between gap-4 hover:bg-dark-surface-container-low/60 px-3 -mx-3 rounded-lg transition-colors duration-state-change">
+                  <div>
+                    <h3 class="font-title text-title-lg text-dark-on-surface group-hover:text-dark-primary transition-colors">Kotak (Square)</h3>
+                    <p class="font-body text-body-md text-dark-on-surface-variant mt-1">Garis rahang tegas dan bersudut dengan lebar dahi yang seimbang.</p>
+                  </div>
+                  <span class="font-mono text-mono-md text-dark-primary shrink-0">05</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Bento Grid: Studio Highlights -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="font-label text-label-sm text-light-secondary block mb-2">Keunggulan Sistem</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary text-balance">
+            Mengapa memilih <span class="font-editorial-serif text-light-secondary">FaceShape Studio</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+          <article class="pt-6 border-t border-light-secondary/45 flex flex-col gap-3">
+            <span class="font-mono text-display-lg-mobile lg:text-display-lg text-light-secondary tabular-nums">224</span>
+            <h3 class="font-title text-title-md text-light-primary">Citra Dataset PCVK</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Menganalisis 69 landmark Dlib &amp; Canny hairline menjadi 19 fitur geometris terukur dengan SVM + Top-5 KNN.
+            </p>
+            <span class="font-label text-label-sm text-light-secondary pt-1">Dataset &amp; Model Terintegrasi</span>
+          </article>
+
+          <article class="pt-6 border-t border-light-secondary/45 flex flex-col gap-3">
+            <span class="font-mono text-display-lg-mobile lg:text-display-lg text-light-secondary tabular-nums">5</span>
+            <h3 class="font-title text-title-md text-light-primary">Kategori Bentuk Wajah</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Mengenali bentuk Heart, Oblong, Oval, Round, dan Square secara objektif.
+            </p>
+            <span class="font-label text-label-sm text-light-secondary pt-1">Klasifikasi Terstandar</span>
+          </article>
+
+          <article class="pt-6 border-t border-light-secondary/45 flex flex-col gap-3">
+            <span class="font-mono text-display-lg-mobile lg:text-display-lg text-light-secondary tabular-nums">3+2</span>
+            <h3 class="font-title text-title-md text-light-primary">Kurasi Gaya Rambut</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Menyajikan pilihan potongan terbaik sekaligus gaya yang sebaiknya dihindari.
+            </p>
+            <span class="font-label text-label-sm text-light-secondary pt-1">Rekomendasi Personal</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Black & Pink Editorial Footer -->
+    <footer class="bg-dark-surface text-dark-on-surface mt-auto pt-14 pb-8 border-t border-dark-outline-variant">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+        <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+          <div class="flex flex-col gap-2 max-w-md">
+            <span class="font-headline text-headline-md text-dark-on-surface">
+              Temukan gaya rambut <span class="font-editorial-serif text-dark-primary">terbaikmu</span>
+            </span>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Sistem klasifikasi bentuk wajah dan rekomendasi gaya rambut LUMÉA · FaceShape.
+            </p>
+          </div>
+          <nav aria-label="Navigasi footer" class="flex flex-wrap items-center gap-6">
+            <a href="index.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary">Beranda</a>
+            <a href="analisis-wajah.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary">Analisis Wajah</a>
+            <a href="hasil-analisis.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary">Hasil Analisis</a>
+            <a href="tentang-sistem.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary">Tentang</a>
+          </nav>
+        </div>
+        <div class="pt-6 border-t border-dark-outline-variant flex items-center justify-between gap-4">
+          <span class="font-headline text-display-lg-mobile lg:text-display-lg text-dark-primary tracking-tight">LUMÉA®</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant">FaceShape Studio</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/shared.js"></script>
+  <script>
+    if (window.LUMEA) window.LUMEA.initCommonUI();
+  </script>
+</body>
+</html>

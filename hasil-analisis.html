@@ -1,0 +1,480 @@
+k<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Analisis — LUMÉA FaceShape Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .font-editorial-serif { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-light-surface via-light-surface-container-low to-accent-plum-container/35 text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-30 pt-4 pb-2 px-4 sm:px-6 lg:px-8 pointer-events-none">
+      <div class="max-w-6xl mx-auto pointer-events-auto rounded-full bg-white/80 backdrop-blur-xl border border-white/80 shadow-[0_8px_32px_rgba(39,35,38,0.08)] px-4 sm:px-6 py-2 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-full shrink-0 pl-1 pr-2 py-0.5">
+          <span class="font-headline text-title-lg tracking-tight text-light-primary font-bold">LUMÉA<span class="text-light-secondary">®</span></span>
+          <span class="hidden sm:inline-block h-5 w-px bg-light-outline-variant" aria-hidden="true"></span>
+          <span class="hidden sm:flex flex-col leading-[1.1] text-[10px] font-label text-light-on-surface-variant">
+            <span class="font-semibold text-light-primary">FaceShape</span>
+            <span>Hairstyle Studio</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1">
+          <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span>Beranda</span>
+          </a>
+          <a href="hasil-analisis.html" aria-current="page" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span>Hasil</span>
+          </a>
+          <a href="tentang-sistem.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">info</span>
+            <span>Tentang</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="analisis-wajah.html" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="font-label text-label-lg">Mulai Analisis</span>
+          </a>
+          <button type="button" id="mobileMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto pointer-events-auto mt-2 rounded-2xl bg-light-surface-container-lowest/95 backdrop-blur-xl border border-light-outline-variant shadow-md px-5 py-4">
+        <nav class="flex flex-col gap-3">
+          <a href="index.html" class="font-label text-label-lg text-light-on-surface-variant py-2">Beranda</a>
+          <a href="analisis-wajah.html" class="font-label text-label-lg text-light-on-surface-variant py-2">Analisis Wajah</a>
+          <a href="hasil-analisis.html" aria-current="page" class="font-label text-label-lg text-light-primary py-2">Hasil Analisis</a>
+          <a href="tentang-sistem.html" class="font-label text-label-lg text-light-on-surface-variant py-2">Tentang</a>
+          <a href="analisis-wajah.html" class="inline-flex items-center justify-center px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg mt-2">Mulai Analisis</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <!-- Demo Notice -->
+      <div id="demoNotice" role="status" class="hidden mb-6 flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-lg bg-accent-terracotta-container/70 text-on-accent-terracotta-container border border-light-outline-variant">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">info</span>
+          <span class="font-body text-body-md">Menampilkan sampel dari dataset PCVK Anda. Unggah foto Anda sendiri untuk melihat analisis proporsi wajah personal.</span>
+        </div>
+        <a href="analisis-wajah.html" class="font-label text-label-sm underline hover:opacity-80 shrink-0">Unggah Foto →</a>
+      </div>
+
+      <!-- Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+        <div>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Laporan Klasifikasi Wajah</span>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary text-balance">
+            Hasil Analisis <span class="font-editorial-serif text-light-secondary">Bentuk Wajah</span>
+          </h1>
+        </div>
+        <a href="analisis-wajah.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+          <span class="font-label text-label-lg">Unggah Foto Lain</span>
+        </a>
+      </div>
+
+      <!-- Result Card Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <section class="lg:col-span-5 flex flex-col gap-3">
+          <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-md bg-dark-surface">
+            <img id="resultPhoto" src="ml_backend/cleaned_dataset/oval/img_no_203.jpg" data-fallback="portrait" data-fallback-label="Foto Analisis Wajah" alt="Foto wajah pengguna yang telah dianalisis" class="w-full h-full object-cover object-top">
+            <svg id="guideOverlay" class="hidden absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></svg>
+            <span class="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface/85 backdrop-blur-md text-dark-primary border border-dark-outline-variant">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+              <span id="photoStatusLabel" class="font-label text-label-sm">Wajah Terdeteksi</span>
+            </span>
+            <div class="absolute bottom-4 right-4 flex items-center gap-2">
+              <button type="button" id="toggleLandmarksBtn" aria-pressed="false" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-surface/85 backdrop-blur-md text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">grain</span>
+                <span class="font-label text-label-sm">69 Titik</span>
+              </button>
+              <button type="button" id="toggleGuideBtn" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-surface/85 backdrop-blur-md text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">straighten</span>
+                <span class="font-label text-label-sm">Garis Proporsi</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="lg:col-span-7 flex flex-col gap-6">
+          <article class="rounded-2xl bg-white/85 backdrop-blur-md border border-white shadow-[0_12px_36px_-10px_rgba(15,23,42,0.09)] p-6 sm:p-8 flex flex-col gap-6">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Bentuk Wajah</span>
+                <h2 id="shapeHeading" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary">Oval (Oval)</h2>
+                <span id="modelInfoBadge" class="hidden inline-flex items-center gap-1.5 mt-1 font-mono text-[11px] text-light-on-surface-variant">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                  <span id="modelInfoText">SVM (RBF Kernel) · PCA-12 · 69 Landmarks</span>
+                </span>
+              </div>
+
+              <div class="flex flex-col items-end gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Skor Keyakinan</span>
+                <span role="status" class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                  <span id="confidenceBadge" class="font-mono text-title-md tabular-nums">94.2%</span>
+                </span>
+              </div>
+            </div>
+
+            <p id="shapeDescription" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
+
+            <!-- Measured Facial Proportion Metrics -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/40 px-3 py-2.5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Panjang : Lebar</span>
+                <span id="ratioLengthWidth" class="font-mono text-mono-md text-light-primary tabular-nums">-</span>
+              </div>
+              <div class="rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/40 px-3 py-2.5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Lebar Dahi</span>
+                <span id="ratioForehead" class="font-mono text-mono-md text-light-primary tabular-nums">-</span>
+              </div>
+              <div class="rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/40 px-3 py-2.5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Tulang Pipi</span>
+                <span id="ratioCheek" class="font-mono text-mono-md text-light-primary tabular-nums">-</span>
+              </div>
+              <div class="rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/40 px-3 py-2.5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Garis Rahang</span>
+                <span id="ratioJaw" class="font-mono text-mono-md text-light-primary tabular-nums">-</span>
+              </div>
+            </div>
+
+            <!-- 5-Category Confidence Breakdown -->
+            <div class="flex flex-col gap-3 pt-4 border-t border-light-outline-variant/50">
+              <h3 class="font-title text-title-md text-light-primary">Distribusi Probabilitas</h3>
+              <div id="probabilityList" class="flex flex-col gap-2.5"></div>
+            </div>
+
+            <footer class="pt-4 border-t border-light-outline-variant/40 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-2" aria-label="Pilih kategori bentuk wajah">
+                <span class="font-label text-label-sm text-light-on-surface-variant mr-1">Kategori:</span>
+                <button type="button" data-shape="Oval" class="sim-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary">Oval</button>
+                <button type="button" data-shape="Heart" class="sim-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container text-light-on-surface-variant">Heart</button>
+                <button type="button" data-shape="Oblong" class="sim-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container text-light-on-surface-variant">Oblong</button>
+                <button type="button" data-shape="Round" class="sim-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container text-light-on-surface-variant">Round</button>
+                <button type="button" data-shape="Square" class="sim-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container text-light-on-surface-variant">Square</button>
+              </div>
+
+            </footer>
+          </article>
+        </section>
+      </div>
+
+      <!-- Rekomendasi Gaya Rambut (Teks Saja) -->
+      <section class="mt-14 flex flex-col gap-12">
+        <!-- Gaya Rambut Terbaik -->
+        <div class="flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-light-outline-variant/70 pb-5">
+            <div class="flex flex-col gap-1.5">
+              <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-success uppercase tracking-wider">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                <span>Direkomendasikan</span>
+              </span>
+              <h2 class="font-headline text-headline-md text-light-primary">
+                Gaya Rambut <span class="font-editorial-serif text-light-secondary">Terbaik</span> untuk Wajahmu
+              </h2>
+            </div>
+            <p id="recommendedDesc" class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty"></p>
+          </div>
+          <div id="recommendedGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-surface text-dark-on-surface mt-auto pt-14 pb-8 border-t border-dark-outline-variant">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+        <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+          <div class="flex flex-col gap-2 max-w-md">
+            <span class="font-headline text-headline-md text-dark-on-surface">
+              Temukan gaya rambut <span class="font-editorial-serif text-dark-primary">terbaikmu</span>
+            </span>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Sistem klasifikasi bentuk wajah dan rekomendasi gaya rambut LUMÉA · FaceShape.
+            </p>
+          </div>
+          <nav aria-label="Navigasi footer" class="flex flex-wrap items-center gap-6">
+            <a href="index.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary">Beranda</a>
+            <a href="analisis-wajah.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary">Analisis Wajah</a>
+            <a href="hasil-analisis.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary">Hasil Analisis</a>
+            <a href="tentang-sistem.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary">Tentang</a>
+          </nav>
+        </div>
+        <div class="pt-6 border-t border-dark-outline-variant flex items-center justify-between gap-4">
+          <span class="font-headline text-display-lg-mobile lg:text-display-lg text-dark-primary tracking-tight">LUMÉA®</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant">FaceShape Studio</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/svm_model.js"></script>
+  <script src="js/shared.js"></script>
+  <script>
+    (function () {
+      var LUMEA = window.LUMEA;
+      if (LUMEA) LUMEA.initCommonUI();
+
+      var resultPhoto = document.getElementById('resultPhoto');
+      var demoNotice = document.getElementById('demoNotice');
+      var photoStatusLabel = document.getElementById('photoStatusLabel');
+      var toggleGuideBtn = document.getElementById('toggleGuideBtn');
+      var toggleLandmarksBtn = document.getElementById('toggleLandmarksBtn');
+      var guideOverlay = document.getElementById('guideOverlay');
+      var modelInfoBadge = document.getElementById('modelInfoBadge');
+      var modelInfoText = document.getElementById('modelInfoText');
+
+      var savedPhoto = null;
+      try {
+        savedPhoto = sessionStorage.getItem('faceshape_uploaded_photo');
+      } catch (e) {}
+
+      var storedAnalysis = LUMEA ? LUMEA.getStoredAnalysis() : null;
+      var activeGuides = (storedAnalysis && storedAnalysis.guides)
+        ? storedAnalysis.guides
+        : (LUMEA ? LUMEA.SAMPLE_GUIDES : null);
+      var showLandmarks69 = false;
+
+      function drawGuidesIfVisible() {
+        if (LUMEA && activeGuides && !guideOverlay.classList.contains('hidden')) {
+          LUMEA.renderProportionOverlay(resultPhoto, guideOverlay, activeGuides, showLandmarks69);
+        }
+      }
+
+      function setGuideVisible(visible) {
+        guideOverlay.classList.toggle('hidden', !visible);
+        toggleGuideBtn.setAttribute('aria-pressed', visible ? 'true' : 'false');
+        toggleGuideBtn.classList.toggle('border-dark-primary', visible);
+        if (visible) drawGuidesIfVisible();
+      }
+
+      if (toggleLandmarksBtn) {
+        toggleLandmarksBtn.addEventListener('click', function () {
+          showLandmarks69 = !showLandmarks69;
+          toggleLandmarksBtn.setAttribute('aria-pressed', showLandmarks69 ? 'true' : 'false');
+          toggleLandmarksBtn.classList.toggle('border-dark-primary', showLandmarks69);
+          if (guideOverlay.classList.contains('hidden')) {
+            setGuideVisible(true);
+          } else {
+            drawGuidesIfVisible();
+          }
+        });
+      }
+
+      function applyPcvkMetadata(analysis) {
+        if (analysis && analysis.guides) {
+          activeGuides = analysis.guides;
+        }
+        if (toggleLandmarksBtn) {
+          var has69 = activeGuides && (
+            (Array.isArray(activeGuides.landmarks69) && activeGuides.landmarks69.length > 0) ||
+            (Array.isArray(activeGuides.hairlinePts) && activeGuides.hairlinePts.length === 3)
+          );
+          toggleLandmarksBtn.classList.toggle('hidden', !has69);
+        }
+        if (analysis && analysis.pcvkMetrics && modelInfoBadge && modelInfoText) {
+          modelInfoBadge.classList.remove('hidden');
+          modelInfoText.textContent =
+            analysis.pcvkMetrics.modelName + ' · Hairline: ' + analysis.pcvkMetrics.hairlineMethod;
+        }
+      }
+
+      applyPcvkMetadata(storedAnalysis);
+
+      function loadDatasetPreviewForShape(shapeKey) {
+        if (!window.fetch || window.location.protocol === 'file:') return;
+        var sampleEntry = LUMEA && Array.isArray(LUMEA.DATASET_SAMPLES)
+          ? LUMEA.DATASET_SAMPLES.find(function (s) { return s.shape === shapeKey; })
+          : null;
+        if (sampleEntry) {
+          delete resultPhoto.dataset.fallbackApplied;
+          resultPhoto.src = sampleEntry.url;
+        }
+        window.fetch('/api/dataset-preview?shape=' + encodeURIComponent(shapeKey))
+          .then(function (resp) { return resp.ok ? resp.json() : null; })
+          .then(function (data) {
+            if (!data || !data.ok) return;
+            storedAnalysis = data;
+            delete resultPhoto.dataset.fallbackApplied;
+            resultPhoto.src = data.sampleImageUrl || data.previewDataUrl;
+            applyPcvkMetadata(data);
+            setGuideVisible(true);
+            renderShape(data.shape || shapeKey);
+            if (photoStatusLabel && data.sampleFilename) {
+              photoStatusLabel.textContent = 'Dataset: ' + data.sampleFilename;
+            }
+          })
+          .catch(function () {});
+      }
+
+      if (savedPhoto) {
+        delete resultPhoto.dataset.fallbackApplied;
+        resultPhoto.src = savedPhoto;
+        if (storedAnalysis && storedAnalysis.guides) {
+          setGuideVisible(true);
+        }
+      } else {
+        if (demoNotice) demoNotice.classList.remove('hidden');
+        if (photoStatusLabel) photoStatusLabel.textContent = 'Sampel Dataset PCVK';
+        loadDatasetPreviewForShape(LUMEA ? LUMEA.resolveActiveShape() : 'Oval');
+      }
+
+      function syncGuidesFromPhoto() {
+        if (LUMEA && (!storedAnalysis || !storedAnalysis.guides) && resultPhoto.naturalWidth > 0) {
+          LUMEA.detectFaceGuides(resultPhoto)
+            .then(function (mpResult) {
+              if (mpResult && mpResult.guides) {
+                activeGuides = mpResult.guides;
+              }
+              drawGuidesIfVisible();
+            })
+            .catch(function () {
+              drawGuidesIfVisible();
+            });
+        } else {
+          drawGuidesIfVisible();
+        }
+      }
+
+      resultPhoto.addEventListener('load', syncGuidesFromPhoto);
+
+      if (resultPhoto.complete && resultPhoto.naturalWidth > 0) {
+        syncGuidesFromPhoto();
+      }
+
+      window.addEventListener('resize', drawGuidesIfVisible);
+
+      if (toggleGuideBtn && guideOverlay) {
+        toggleGuideBtn.addEventListener('click', function () {
+          setGuideVisible(guideOverlay.classList.contains('hidden'));
+        });
+      }
+
+      function renderShape(key) {
+        var shapeInfo = (LUMEA && LUMEA.SHAPES[key]) || LUMEA.SHAPES.Oval;
+        var useMeasured = storedAnalysis && storedAnalysis.shape === key;
+        var confidenceText = (useMeasured ? storedAnalysis.confidence : shapeInfo.confidence).toFixed(1) + '%';
+        var scores = useMeasured && storedAnalysis.scores ? storedAnalysis.scores : shapeInfo.scores;
+        var ratios = useMeasured && storedAnalysis.ratios ? storedAnalysis.ratios : shapeInfo.ratios;
+
+        document.getElementById('shapeHeading').textContent = shapeInfo.label;
+        document.getElementById('confidenceBadge').textContent = confidenceText;
+        document.getElementById('shapeDescription').textContent = shapeInfo.desc;
+
+        document.getElementById('ratioLengthWidth').textContent = ratios.lengthToWidth || '-';
+        document.getElementById('ratioForehead').textContent = ratios.forehead || '-';
+        document.getElementById('ratioCheek').textContent = ratios.cheekbone || '-';
+        document.getElementById('ratioJaw').textContent = ratios.jawline || '-';
+
+        var list = document.getElementById('probabilityList');
+        list.innerHTML = '';
+        scores.forEach(function (item) {
+          var row = document.createElement('div');
+          row.className = 'flex flex-col gap-1';
+
+          var top = document.createElement('div');
+          top.className = 'flex items-center justify-between';
+
+          var nameEl = document.createElement('span');
+          nameEl.className = item.active ? 'font-label text-label-lg text-light-primary' : 'font-body text-body-md text-light-on-surface-variant';
+          nameEl.textContent = item.name;
+
+          var pctEl = document.createElement('span');
+          pctEl.className = 'font-mono text-mono-md tabular-nums ' + (item.active ? 'text-light-primary' : 'text-light-on-surface-variant');
+          pctEl.textContent = Number(item.pct).toFixed(1) + '%';
+
+          top.appendChild(nameEl);
+          top.appendChild(pctEl);
+
+          var track = document.createElement('div');
+          track.className = 'w-full h-2 rounded-full bg-light-surface-container overflow-hidden';
+
+          var fill = document.createElement('div');
+          fill.className = 'h-full rounded-full transition-all duration-surface-enter ' + (item.active ? 'bg-light-primary' : 'bg-light-outline-variant');
+          fill.style.width = Math.max(Number(item.pct), 2) + '%';
+
+          track.appendChild(fill);
+          row.appendChild(top);
+          row.appendChild(track);
+          list.appendChild(row);
+        });
+
+        try {
+          sessionStorage.setItem('faceshape_detected', key);
+        } catch (e) {}
+
+        document.querySelectorAll('.sim-btn').forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-shape') === key;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          btn.className = isSelected
+            ? 'sim-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary transition-colors duration-state-change'
+            : 'sim-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-variant transition-colors duration-state-change';
+        });
+
+        // Render rekomendasi gaya rambut (teks saja) di bawah hasil analisis
+        var recDescEl = document.getElementById('recommendedDesc');
+        var recGridEl = document.getElementById('recommendedGrid');
+        if (recDescEl && recGridEl && shapeInfo.recommended) {
+          recDescEl.textContent = shapeInfo.recDesc || '';
+          recGridEl.innerHTML = '';
+          shapeInfo.recommended.forEach(function (item, idx) {
+            var num = '0' + (idx + 1);
+            var card = document.createElement('article');
+            card.className = 'flex flex-col gap-3 rounded-2xl bg-white/85 border border-white p-6 shadow-sm';
+
+            var badge = document.createElement('span');
+            badge.className = 'self-start inline-flex items-center px-3 py-1 rounded-full bg-dark-surface text-dark-primary font-mono text-label-sm border border-dark-outline-variant';
+            badge.textContent = num + ' · ' + item.match;
+
+            var title = document.createElement('h3');
+            title.className = 'font-title text-title-lg text-light-primary';
+            title.textContent = item.title;
+
+            var desc = document.createElement('p');
+            desc.className = 'font-body text-body-md text-light-on-surface-variant text-pretty';
+            desc.textContent = item.desc;
+
+            card.appendChild(badge);
+            card.appendChild(title);
+            card.appendChild(desc);
+            recGridEl.appendChild(card);
+          });
+        }
+      }
+
+      var initialShape = LUMEA ? LUMEA.resolveActiveShape() : 'Oval';
+      renderShape(initialShape);
+
+      document.querySelectorAll('.sim-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var clickedShape = btn.getAttribute('data-shape');
+          if (!savedPhoto) {
+            renderShape(clickedShape);
+            loadDatasetPreviewForShape(clickedShape);
+          } else {
+            renderShape(clickedShape);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
