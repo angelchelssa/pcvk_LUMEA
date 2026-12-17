@@ -39,20 +39,1635 @@
   var IMG_SQUARE_4 = 'ml_backend/hairstyle_samples/square/img_no_425.jpg';
   var IMG_SQUARE_5 = 'ml_backend/hairstyle_samples/square/img_no_411.jpg';
 
-  var SAMPLE_GUIDES = {
-    top: { x: 0.50, y: 0.165 },
-    foreheadPt: { x: 0.50, y: 0.275 },
-    hairlinePts: [
-      { x: 0.435, y: 0.175 },
-      { x: 0.50, y: 0.165 },
-      { x: 0.565, y: 0.175 }
+  var SAMPLE_GUIDES_BY_SHAPE = {
+  "Oval": {
+    "top": {
+      "x": 0.5369,
+      "y": 0.0824
+    },
+    "foreheadPt": {
+      "x": 0.5369,
+      "y": 0.2033
+    },
+    "hairlinePts": [
+      {
+        "x": 0.4262,
+        "y": 0.1132
+      },
+      {
+        "x": 0.5369,
+        "y": 0.0824
+      },
+      {
+        "x": 0.6462,
+        "y": 0.1143
+      }
     ],
-    chin: { x: 0.50, y: 0.58 },
-    forehead: { x1: 0.36, y1: 0.245, x2: 0.64, y2: 0.245 },
-    cheek: { x1: 0.305, y1: 0.365, x2: 0.695, y2: 0.365 },
-    jaw: { x1: 0.35, y1: 0.485, x2: 0.65, y2: 0.485 },
-    source: 'preset'
-  };
+    "landmarks69": [
+      {
+        "x": 0.3138,
+        "y": 0.3187
+      },
+      {
+        "x": 0.3123,
+        "y": 0.3659
+      },
+      {
+        "x": 0.3231,
+        "y": 0.4088
+      },
+      {
+        "x": 0.34,
+        "y": 0.4516
+      },
+      {
+        "x": 0.3615,
+        "y": 0.4956
+      },
+      {
+        "x": 0.3938,
+        "y": 0.5374
+      },
+      {
+        "x": 0.4338,
+        "y": 0.5747
+      },
+      {
+        "x": 0.4831,
+        "y": 0.6066
+      },
+      {
+        "x": 0.5385,
+        "y": 0.6187
+      },
+      {
+        "x": 0.6,
+        "y": 0.6132
+      },
+      {
+        "x": 0.66,
+        "y": 0.5868
+      },
+      {
+        "x": 0.7123,
+        "y": 0.5527
+      },
+      {
+        "x": 0.7569,
+        "y": 0.511
+      },
+      {
+        "x": 0.7831,
+        "y": 0.4659
+      },
+      {
+        "x": 0.7985,
+        "y": 0.4165
+      },
+      {
+        "x": 0.8077,
+        "y": 0.367
+      },
+      {
+        "x": 0.8077,
+        "y": 0.3165
+      },
+      {
+        "x": 0.3185,
+        "y": 0.2758
+      },
+      {
+        "x": 0.3554,
+        "y": 0.2593
+      },
+      {
+        "x": 0.4031,
+        "y": 0.256
+      },
+      {
+        "x": 0.4508,
+        "y": 0.2582
+      },
+      {
+        "x": 0.4985,
+        "y": 0.2703
+      },
+      {
+        "x": 0.5692,
+        "y": 0.2725
+      },
+      {
+        "x": 0.62,
+        "y": 0.2593
+      },
+      {
+        "x": 0.6723,
+        "y": 0.2516
+      },
+      {
+        "x": 0.7246,
+        "y": 0.2538
+      },
+      {
+        "x": 0.7692,
+        "y": 0.2703
+      },
+      {
+        "x": 0.5338,
+        "y": 0.3132
+      },
+      {
+        "x": 0.5323,
+        "y": 0.3473
+      },
+      {
+        "x": 0.5323,
+        "y": 0.3824
+      },
+      {
+        "x": 0.5308,
+        "y": 0.4165
+      },
+      {
+        "x": 0.4892,
+        "y": 0.4374
+      },
+      {
+        "x": 0.5092,
+        "y": 0.4462
+      },
+      {
+        "x": 0.5323,
+        "y": 0.4538
+      },
+      {
+        "x": 0.5569,
+        "y": 0.4473
+      },
+      {
+        "x": 0.58,
+        "y": 0.4418
+      },
+      {
+        "x": 0.3692,
+        "y": 0.3154
+      },
+      {
+        "x": 0.4,
+        "y": 0.3022
+      },
+      {
+        "x": 0.44,
+        "y": 0.3033
+      },
+      {
+        "x": 0.4723,
+        "y": 0.3242
+      },
+      {
+        "x": 0.4354,
+        "y": 0.3297
+      },
+      {
+        "x": 0.3969,
+        "y": 0.3286
+      },
+      {
+        "x": 0.6077,
+        "y": 0.3264
+      },
+      {
+        "x": 0.6415,
+        "y": 0.3055
+      },
+      {
+        "x": 0.6815,
+        "y": 0.3033
+      },
+      {
+        "x": 0.7154,
+        "y": 0.3176
+      },
+      {
+        "x": 0.6877,
+        "y": 0.3319
+      },
+      {
+        "x": 0.6477,
+        "y": 0.3319
+      },
+      {
+        "x": 0.4338,
+        "y": 0.4912
+      },
+      {
+        "x": 0.4677,
+        "y": 0.4824
+      },
+      {
+        "x": 0.5031,
+        "y": 0.478
+      },
+      {
+        "x": 0.5308,
+        "y": 0.4846
+      },
+      {
+        "x": 0.56,
+        "y": 0.4802
+      },
+      {
+        "x": 0.6031,
+        "y": 0.4868
+      },
+      {
+        "x": 0.6462,
+        "y": 0.4989
+      },
+      {
+        "x": 0.6031,
+        "y": 0.5308
+      },
+      {
+        "x": 0.5615,
+        "y": 0.5451
+      },
+      {
+        "x": 0.5292,
+        "y": 0.5473
+      },
+      {
+        "x": 0.5,
+        "y": 0.5418
+      },
+      {
+        "x": 0.4662,
+        "y": 0.5242
+      },
+      {
+        "x": 0.4508,
+        "y": 0.4945
+      },
+      {
+        "x": 0.5031,
+        "y": 0.4923
+      },
+      {
+        "x": 0.5292,
+        "y": 0.4956
+      },
+      {
+        "x": 0.56,
+        "y": 0.4956
+      },
+      {
+        "x": 0.6292,
+        "y": 0.5
+      },
+      {
+        "x": 0.56,
+        "y": 0.5165
+      },
+      {
+        "x": 0.5308,
+        "y": 0.5187
+      },
+      {
+        "x": 0.5015,
+        "y": 0.5132
+      },
+      {
+        "x": 0.5369,
+        "y": 0.0824
+      }
+    ],
+    "chin": {
+      "x": 0.5385,
+      "y": 0.6187
+    },
+    "forehead": {
+      "x1": 0.3184,
+      "y1": 0.2247,
+      "x2": 0.7691,
+      "y2": 0.2193
+    },
+    "cheek": {
+      "x1": 0.3123,
+      "y1": 0.3659,
+      "x2": 0.8077,
+      "y2": 0.367
+    },
+    "jaw": {
+      "x1": 0.3615,
+      "y1": 0.4956,
+      "x2": 0.7569,
+      "y2": 0.511
+    },
+    "source": "preset"
+  },
+  "Heart": {
+    "top": {
+      "x": 0.4444,
+      "y": 0.2073
+    },
+    "foreheadPt": {
+      "x": 0.4592,
+      "y": 0.2903
+    },
+    "hairlinePts": [
+      {
+        "x": 0.3366,
+        "y": 0.2227
+      },
+      {
+        "x": 0.4444,
+        "y": 0.2073
+      },
+      {
+        "x": 0.5637,
+        "y": 0.2417
+      }
+    ],
+    "landmarks69": [
+      {
+        "x": 0.2042,
+        "y": 0.391
+      },
+      {
+        "x": 0.2206,
+        "y": 0.4408
+      },
+      {
+        "x": 0.2418,
+        "y": 0.4893
+      },
+      {
+        "x": 0.2631,
+        "y": 0.5367
+      },
+      {
+        "x": 0.2974,
+        "y": 0.5829
+      },
+      {
+        "x": 0.3464,
+        "y": 0.622
+      },
+      {
+        "x": 0.4036,
+        "y": 0.654
+      },
+      {
+        "x": 0.4657,
+        "y": 0.6801
+      },
+      {
+        "x": 0.5294,
+        "y": 0.6825
+      },
+      {
+        "x": 0.5866,
+        "y": 0.6647
+      },
+      {
+        "x": 0.6275,
+        "y": 0.6268
+      },
+      {
+        "x": 0.665,
+        "y": 0.5853
+      },
+      {
+        "x": 0.6944,
+        "y": 0.5427
+      },
+      {
+        "x": 0.7124,
+        "y": 0.4976
+      },
+      {
+        "x": 0.7157,
+        "y": 0.4502
+      },
+      {
+        "x": 0.7157,
+        "y": 0.4052
+      },
+      {
+        "x": 0.7108,
+        "y": 0.3578
+      },
+      {
+        "x": 0.2533,
+        "y": 0.3697
+      },
+      {
+        "x": 0.2908,
+        "y": 0.3519
+      },
+      {
+        "x": 0.3366,
+        "y": 0.3472
+      },
+      {
+        "x": 0.3824,
+        "y": 0.3507
+      },
+      {
+        "x": 0.4297,
+        "y": 0.359
+      },
+      {
+        "x": 0.5245,
+        "y": 0.3543
+      },
+      {
+        "x": 0.5621,
+        "y": 0.34
+      },
+      {
+        "x": 0.5997,
+        "y": 0.3294
+      },
+      {
+        "x": 0.6422,
+        "y": 0.3211
+      },
+      {
+        "x": 0.6814,
+        "y": 0.3318
+      },
+      {
+        "x": 0.4853,
+        "y": 0.3886
+      },
+      {
+        "x": 0.4935,
+        "y": 0.4265
+      },
+      {
+        "x": 0.5033,
+        "y": 0.4633
+      },
+      {
+        "x": 0.5114,
+        "y": 0.5
+      },
+      {
+        "x": 0.4559,
+        "y": 0.513
+      },
+      {
+        "x": 0.482,
+        "y": 0.5178
+      },
+      {
+        "x": 0.5114,
+        "y": 0.5237
+      },
+      {
+        "x": 0.5343,
+        "y": 0.5118
+      },
+      {
+        "x": 0.5539,
+        "y": 0.5
+      },
+      {
+        "x": 0.3154,
+        "y": 0.4052
+      },
+      {
+        "x": 0.3448,
+        "y": 0.3934
+      },
+      {
+        "x": 0.3791,
+        "y": 0.3898
+      },
+      {
+        "x": 0.4085,
+        "y": 0.4017
+      },
+      {
+        "x": 0.3791,
+        "y": 0.4088
+      },
+      {
+        "x": 0.3448,
+        "y": 0.41
+      },
+      {
+        "x": 0.5507,
+        "y": 0.3898
+      },
+      {
+        "x": 0.5768,
+        "y": 0.3732
+      },
+      {
+        "x": 0.6111,
+        "y": 0.3685
+      },
+      {
+        "x": 0.6389,
+        "y": 0.3744
+      },
+      {
+        "x": 0.616,
+        "y": 0.3863
+      },
+      {
+        "x": 0.5833,
+        "y": 0.3898
+      },
+      {
+        "x": 0.3644,
+        "y": 0.5486
+      },
+      {
+        "x": 0.4199,
+        "y": 0.545
+      },
+      {
+        "x": 0.4739,
+        "y": 0.5415
+      },
+      {
+        "x": 0.5082,
+        "y": 0.5438
+      },
+      {
+        "x": 0.5392,
+        "y": 0.5344
+      },
+      {
+        "x": 0.5801,
+        "y": 0.5296
+      },
+      {
+        "x": 0.6225,
+        "y": 0.5261
+      },
+      {
+        "x": 0.5915,
+        "y": 0.5806
+      },
+      {
+        "x": 0.5523,
+        "y": 0.6078
+      },
+      {
+        "x": 0.518,
+        "y": 0.6161
+      },
+      {
+        "x": 0.4804,
+        "y": 0.6161
+      },
+      {
+        "x": 0.4216,
+        "y": 0.5972
+      },
+      {
+        "x": 0.3824,
+        "y": 0.5533
+      },
+      {
+        "x": 0.4755,
+        "y": 0.5557
+      },
+      {
+        "x": 0.5114,
+        "y": 0.5557
+      },
+      {
+        "x": 0.5425,
+        "y": 0.5486
+      },
+      {
+        "x": 0.6062,
+        "y": 0.5344
+      },
+      {
+        "x": 0.5474,
+        "y": 0.5818
+      },
+      {
+        "x": 0.5147,
+        "y": 0.5912
+      },
+      {
+        "x": 0.4771,
+        "y": 0.59
+      },
+      {
+        "x": 0.4444,
+        "y": 0.2073
+      }
+    ],
+    "chin": {
+      "x": 0.5294,
+      "y": 0.6825
+    },
+    "forehead": {
+      "x1": 0.2447,
+      "y1": 0.3215,
+      "x2": 0.6728,
+      "y2": 0.2836
+    },
+    "cheek": {
+      "x1": 0.2206,
+      "y1": 0.4408,
+      "x2": 0.7157,
+      "y2": 0.4052
+    },
+    "jaw": {
+      "x1": 0.2974,
+      "y1": 0.5829,
+      "x2": 0.6944,
+      "y2": 0.5427
+    },
+    "source": "preset"
+  },
+  "Oblong": {
+    "top": {
+      "x": 0.5435,
+      "y": 0.1263
+    },
+    "foreheadPt": {
+      "x": 0.5386,
+      "y": 0.202
+    },
+    "hairlinePts": [
+      {
+        "x": 0.4565,
+        "y": 0.1229
+      },
+      {
+        "x": 0.5435,
+        "y": 0.1263
+      },
+      {
+        "x": 0.628,
+        "y": 0.1279
+      }
+    ],
+    "landmarks69": [
+      {
+        "x": 0.3454,
+        "y": 0.2912
+      },
+      {
+        "x": 0.3454,
+        "y": 0.3266
+      },
+      {
+        "x": 0.3502,
+        "y": 0.362
+      },
+      {
+        "x": 0.3551,
+        "y": 0.3973
+      },
+      {
+        "x": 0.3696,
+        "y": 0.431
+      },
+      {
+        "x": 0.3986,
+        "y": 0.463
+      },
+      {
+        "x": 0.4348,
+        "y": 0.4882
+      },
+      {
+        "x": 0.4734,
+        "y": 0.5101
+      },
+      {
+        "x": 0.5169,
+        "y": 0.5185
+      },
+      {
+        "x": 0.5628,
+        "y": 0.5135
+      },
+      {
+        "x": 0.6063,
+        "y": 0.4933
+      },
+      {
+        "x": 0.6449,
+        "y": 0.4697
+      },
+      {
+        "x": 0.6763,
+        "y": 0.4428
+      },
+      {
+        "x": 0.6932,
+        "y": 0.4091
+      },
+      {
+        "x": 0.7005,
+        "y": 0.3737
+      },
+      {
+        "x": 0.7077,
+        "y": 0.3384
+      },
+      {
+        "x": 0.715,
+        "y": 0.303
+      },
+      {
+        "x": 0.3792,
+        "y": 0.2542
+      },
+      {
+        "x": 0.4034,
+        "y": 0.2407
+      },
+      {
+        "x": 0.4348,
+        "y": 0.2391
+      },
+      {
+        "x": 0.4638,
+        "y": 0.2424
+      },
+      {
+        "x": 0.4928,
+        "y": 0.2508
+      },
+      {
+        "x": 0.5725,
+        "y": 0.2508
+      },
+      {
+        "x": 0.6039,
+        "y": 0.2441
+      },
+      {
+        "x": 0.6353,
+        "y": 0.2424
+      },
+      {
+        "x": 0.6643,
+        "y": 0.2492
+      },
+      {
+        "x": 0.686,
+        "y": 0.2626
+      },
+      {
+        "x": 0.5314,
+        "y": 0.2795
+      },
+      {
+        "x": 0.529,
+        "y": 0.3047
+      },
+      {
+        "x": 0.5266,
+        "y": 0.33
+      },
+      {
+        "x": 0.5242,
+        "y": 0.3552
+      },
+      {
+        "x": 0.4879,
+        "y": 0.3636
+      },
+      {
+        "x": 0.5024,
+        "y": 0.3704
+      },
+      {
+        "x": 0.5217,
+        "y": 0.3771
+      },
+      {
+        "x": 0.5411,
+        "y": 0.3721
+      },
+      {
+        "x": 0.558,
+        "y": 0.3687
+      },
+      {
+        "x": 0.413,
+        "y": 0.2744
+      },
+      {
+        "x": 0.4324,
+        "y": 0.2626
+      },
+      {
+        "x": 0.4589,
+        "y": 0.266
+      },
+      {
+        "x": 0.4783,
+        "y": 0.2811
+      },
+      {
+        "x": 0.4565,
+        "y": 0.2828
+      },
+      {
+        "x": 0.43,
+        "y": 0.2828
+      },
+      {
+        "x": 0.5821,
+        "y": 0.2862
+      },
+      {
+        "x": 0.6039,
+        "y": 0.271
+      },
+      {
+        "x": 0.6304,
+        "y": 0.2727
+      },
+      {
+        "x": 0.6498,
+        "y": 0.2845
+      },
+      {
+        "x": 0.6304,
+        "y": 0.2912
+      },
+      {
+        "x": 0.6063,
+        "y": 0.2912
+      },
+      {
+        "x": 0.4324,
+        "y": 0.4007
+      },
+      {
+        "x": 0.4638,
+        "y": 0.3939
+      },
+      {
+        "x": 0.4976,
+        "y": 0.3939
+      },
+      {
+        "x": 0.5217,
+        "y": 0.399
+      },
+      {
+        "x": 0.5459,
+        "y": 0.3973
+      },
+      {
+        "x": 0.5797,
+        "y": 0.4007
+      },
+      {
+        "x": 0.6087,
+        "y": 0.4108
+      },
+      {
+        "x": 0.5797,
+        "y": 0.4377
+      },
+      {
+        "x": 0.5435,
+        "y": 0.4478
+      },
+      {
+        "x": 0.5169,
+        "y": 0.4495
+      },
+      {
+        "x": 0.4903,
+        "y": 0.4444
+      },
+      {
+        "x": 0.4565,
+        "y": 0.4293
+      },
+      {
+        "x": 0.442,
+        "y": 0.4024
+      },
+      {
+        "x": 0.4976,
+        "y": 0.4057
+      },
+      {
+        "x": 0.5217,
+        "y": 0.4091
+      },
+      {
+        "x": 0.5459,
+        "y": 0.4074
+      },
+      {
+        "x": 0.5966,
+        "y": 0.4108
+      },
+      {
+        "x": 0.5435,
+        "y": 0.4343
+      },
+      {
+        "x": 0.5193,
+        "y": 0.436
+      },
+      {
+        "x": 0.4952,
+        "y": 0.431
+      },
+      {
+        "x": 0.5435,
+        "y": 0.1263
+      }
+    ],
+    "chin": {
+      "x": 0.5169,
+      "y": 0.5185
+    },
+    "forehead": {
+      "x1": 0.3818,
+      "y1": 0.2153,
+      "x2": 0.6885,
+      "y2": 0.2237
+    },
+    "cheek": {
+      "x1": 0.3454,
+      "y1": 0.3266,
+      "x2": 0.7077,
+      "y2": 0.3384
+    },
+    "jaw": {
+      "x1": 0.3696,
+      "y1": 0.431,
+      "x2": 0.6763,
+      "y2": 0.4428
+    },
+    "source": "preset"
+  },
+  "Round": {
+    "top": {
+      "x": 0.45,
+      "y": 0.1253
+    },
+    "foreheadPt": {
+      "x": 0.4554,
+      "y": 0.1937
+    },
+    "hairlinePts": [
+      {
+        "x": 0.3554,
+        "y": 0.1411
+      },
+      {
+        "x": 0.45,
+        "y": 0.1253
+      },
+      {
+        "x": 0.55,
+        "y": 0.1516
+      }
+    ],
+    "landmarks69": [
+      {
+        "x": 0.2143,
+        "y": 0.2779
+      },
+      {
+        "x": 0.2232,
+        "y": 0.3147
+      },
+      {
+        "x": 0.2357,
+        "y": 0.3495
+      },
+      {
+        "x": 0.2482,
+        "y": 0.3832
+      },
+      {
+        "x": 0.2714,
+        "y": 0.4137
+      },
+      {
+        "x": 0.3107,
+        "y": 0.44
+      },
+      {
+        "x": 0.3625,
+        "y": 0.4579
+      },
+      {
+        "x": 0.4214,
+        "y": 0.4705
+      },
+      {
+        "x": 0.4768,
+        "y": 0.4726
+      },
+      {
+        "x": 0.5321,
+        "y": 0.4653
+      },
+      {
+        "x": 0.5786,
+        "y": 0.4453
+      },
+      {
+        "x": 0.6179,
+        "y": 0.4221
+      },
+      {
+        "x": 0.6446,
+        "y": 0.3937
+      },
+      {
+        "x": 0.6571,
+        "y": 0.3621
+      },
+      {
+        "x": 0.6625,
+        "y": 0.3305
+      },
+      {
+        "x": 0.6696,
+        "y": 0.2979
+      },
+      {
+        "x": 0.6696,
+        "y": 0.2653
+      },
+      {
+        "x": 0.2643,
+        "y": 0.2495
+      },
+      {
+        "x": 0.2982,
+        "y": 0.2358
+      },
+      {
+        "x": 0.3411,
+        "y": 0.2326
+      },
+      {
+        "x": 0.3839,
+        "y": 0.2379
+      },
+      {
+        "x": 0.425,
+        "y": 0.2474
+      },
+      {
+        "x": 0.5018,
+        "y": 0.2432
+      },
+      {
+        "x": 0.5375,
+        "y": 0.2305
+      },
+      {
+        "x": 0.575,
+        "y": 0.2232
+      },
+      {
+        "x": 0.6161,
+        "y": 0.2242
+      },
+      {
+        "x": 0.6464,
+        "y": 0.2368
+      },
+      {
+        "x": 0.4661,
+        "y": 0.2705
+      },
+      {
+        "x": 0.4696,
+        "y": 0.2905
+      },
+      {
+        "x": 0.4732,
+        "y": 0.3116
+      },
+      {
+        "x": 0.4768,
+        "y": 0.3316
+      },
+      {
+        "x": 0.4375,
+        "y": 0.3526
+      },
+      {
+        "x": 0.4571,
+        "y": 0.3547
+      },
+      {
+        "x": 0.475,
+        "y": 0.3558
+      },
+      {
+        "x": 0.4929,
+        "y": 0.3526
+      },
+      {
+        "x": 0.5089,
+        "y": 0.3484
+      },
+      {
+        "x": 0.3161,
+        "y": 0.28
+      },
+      {
+        "x": 0.3429,
+        "y": 0.2705
+      },
+      {
+        "x": 0.375,
+        "y": 0.2705
+      },
+      {
+        "x": 0.4018,
+        "y": 0.2811
+      },
+      {
+        "x": 0.3732,
+        "y": 0.2853
+      },
+      {
+        "x": 0.3429,
+        "y": 0.2863
+      },
+      {
+        "x": 0.5179,
+        "y": 0.2758
+      },
+      {
+        "x": 0.5446,
+        "y": 0.2632
+      },
+      {
+        "x": 0.575,
+        "y": 0.2621
+      },
+      {
+        "x": 0.6018,
+        "y": 0.2695
+      },
+      {
+        "x": 0.5786,
+        "y": 0.2779
+      },
+      {
+        "x": 0.55,
+        "y": 0.2789
+      },
+      {
+        "x": 0.3875,
+        "y": 0.3979
+      },
+      {
+        "x": 0.4232,
+        "y": 0.3863
+      },
+      {
+        "x": 0.4536,
+        "y": 0.3779
+      },
+      {
+        "x": 0.475,
+        "y": 0.3811
+      },
+      {
+        "x": 0.4946,
+        "y": 0.3758
+      },
+      {
+        "x": 0.5214,
+        "y": 0.3811
+      },
+      {
+        "x": 0.5518,
+        "y": 0.3905
+      },
+      {
+        "x": 0.5268,
+        "y": 0.4032
+      },
+      {
+        "x": 0.5018,
+        "y": 0.4105
+      },
+      {
+        "x": 0.4786,
+        "y": 0.4126
+      },
+      {
+        "x": 0.4571,
+        "y": 0.4137
+      },
+      {
+        "x": 0.425,
+        "y": 0.4095
+      },
+      {
+        "x": 0.4054,
+        "y": 0.3979
+      },
+      {
+        "x": 0.4536,
+        "y": 0.3947
+      },
+      {
+        "x": 0.475,
+        "y": 0.3947
+      },
+      {
+        "x": 0.4964,
+        "y": 0.3926
+      },
+      {
+        "x": 0.5375,
+        "y": 0.3905
+      },
+      {
+        "x": 0.4982,
+        "y": 0.3916
+      },
+      {
+        "x": 0.4768,
+        "y": 0.3937
+      },
+      {
+        "x": 0.4571,
+        "y": 0.3937
+      },
+      {
+        "x": 0.45,
+        "y": 0.1253
+      }
+    ],
+    "chin": {
+      "x": 0.4768,
+      "y": 0.4726
+    },
+    "forehead": {
+      "x1": 0.2617,
+      "y1": 0.2152,
+      "x2": 0.6438,
+      "y2": 0.2026
+    },
+    "cheek": {
+      "x1": 0.2232,
+      "y1": 0.3147,
+      "x2": 0.6696,
+      "y2": 0.2979
+    },
+    "jaw": {
+      "x1": 0.2714,
+      "y1": 0.4137,
+      "x2": 0.6446,
+      "y2": 0.3937
+    },
+    "source": "preset"
+  },
+  "Square": {
+    "top": {
+      "x": 0.53,
+      "y": 0.0625
+    },
+    "foreheadPt": {
+      "x": 0.5225,
+      "y": 0.136
+    },
+    "hairlinePts": [
+      {
+        "x": 0.4425,
+        "y": 0.0551
+      },
+      {
+        "x": 0.53,
+        "y": 0.0625
+      },
+      {
+        "x": 0.6175,
+        "y": 0.0809
+      }
+    ],
+    "landmarks69": [
+      {
+        "x": 0.3075,
+        "y": 0.2518
+      },
+      {
+        "x": 0.3075,
+        "y": 0.2886
+      },
+      {
+        "x": 0.31,
+        "y": 0.3272
+      },
+      {
+        "x": 0.315,
+        "y": 0.3658
+      },
+      {
+        "x": 0.325,
+        "y": 0.4007
+      },
+      {
+        "x": 0.35,
+        "y": 0.4283
+      },
+      {
+        "x": 0.3875,
+        "y": 0.4485
+      },
+      {
+        "x": 0.4325,
+        "y": 0.4651
+      },
+      {
+        "x": 0.4825,
+        "y": 0.4724
+      },
+      {
+        "x": 0.5375,
+        "y": 0.4706
+      },
+      {
+        "x": 0.5875,
+        "y": 0.4596
+      },
+      {
+        "x": 0.63,
+        "y": 0.4412
+      },
+      {
+        "x": 0.6625,
+        "y": 0.4154
+      },
+      {
+        "x": 0.6825,
+        "y": 0.3805
+      },
+      {
+        "x": 0.6925,
+        "y": 0.3438
+      },
+      {
+        "x": 0.7025,
+        "y": 0.3051
+      },
+      {
+        "x": 0.71,
+        "y": 0.2665
+      },
+      {
+        "x": 0.3425,
+        "y": 0.1949
+      },
+      {
+        "x": 0.3725,
+        "y": 0.1783
+      },
+      {
+        "x": 0.41,
+        "y": 0.1728
+      },
+      {
+        "x": 0.4475,
+        "y": 0.1765
+      },
+      {
+        "x": 0.4825,
+        "y": 0.1912
+      },
+      {
+        "x": 0.5525,
+        "y": 0.1967
+      },
+      {
+        "x": 0.5875,
+        "y": 0.1857
+      },
+      {
+        "x": 0.625,
+        "y": 0.182
+      },
+      {
+        "x": 0.6625,
+        "y": 0.1893
+      },
+      {
+        "x": 0.6875,
+        "y": 0.2077
+      },
+      {
+        "x": 0.515,
+        "y": 0.2261
+      },
+      {
+        "x": 0.5125,
+        "y": 0.25
+      },
+      {
+        "x": 0.51,
+        "y": 0.2739
+      },
+      {
+        "x": 0.5075,
+        "y": 0.2978
+      },
+      {
+        "x": 0.4725,
+        "y": 0.318
+      },
+      {
+        "x": 0.4875,
+        "y": 0.3217
+      },
+      {
+        "x": 0.505,
+        "y": 0.3254
+      },
+      {
+        "x": 0.5225,
+        "y": 0.3235
+      },
+      {
+        "x": 0.54,
+        "y": 0.3217
+      },
+      {
+        "x": 0.38,
+        "y": 0.2316
+      },
+      {
+        "x": 0.405,
+        "y": 0.2224
+      },
+      {
+        "x": 0.43,
+        "y": 0.2224
+      },
+      {
+        "x": 0.4525,
+        "y": 0.2335
+      },
+      {
+        "x": 0.4275,
+        "y": 0.239
+      },
+      {
+        "x": 0.4,
+        "y": 0.2371
+      },
+      {
+        "x": 0.5725,
+        "y": 0.2408
+      },
+      {
+        "x": 0.595,
+        "y": 0.2298
+      },
+      {
+        "x": 0.6225,
+        "y": 0.2316
+      },
+      {
+        "x": 0.645,
+        "y": 0.2426
+      },
+      {
+        "x": 0.6225,
+        "y": 0.2482
+      },
+      {
+        "x": 0.595,
+        "y": 0.2463
+      },
+      {
+        "x": 0.4225,
+        "y": 0.375
+      },
+      {
+        "x": 0.4525,
+        "y": 0.3603
+      },
+      {
+        "x": 0.4825,
+        "y": 0.3511
+      },
+      {
+        "x": 0.5025,
+        "y": 0.3548
+      },
+      {
+        "x": 0.5225,
+        "y": 0.3529
+      },
+      {
+        "x": 0.5475,
+        "y": 0.3621
+      },
+      {
+        "x": 0.5725,
+        "y": 0.3824
+      },
+      {
+        "x": 0.545,
+        "y": 0.3934
+      },
+      {
+        "x": 0.52,
+        "y": 0.3989
+      },
+      {
+        "x": 0.4975,
+        "y": 0.3989
+      },
+      {
+        "x": 0.475,
+        "y": 0.3952
+      },
+      {
+        "x": 0.4475,
+        "y": 0.3879
+      },
+      {
+        "x": 0.4375,
+        "y": 0.375
+      },
+      {
+        "x": 0.48,
+        "y": 0.3713
+      },
+      {
+        "x": 0.5,
+        "y": 0.3713
+      },
+      {
+        "x": 0.52,
+        "y": 0.3713
+      },
+      {
+        "x": 0.56,
+        "y": 0.3824
+      },
+      {
+        "x": 0.52,
+        "y": 0.375
+      },
+      {
+        "x": 0.5,
+        "y": 0.375
+      },
+      {
+        "x": 0.4775,
+        "y": 0.3713
+      },
+      {
+        "x": 0.53,
+        "y": 0.0625
+      }
+    ],
+    "chin": {
+      "x": 0.4825,
+      "y": 0.4724
+    },
+    "forehead": {
+      "x1": 0.3474,
+      "y1": 0.1535,
+      "x2": 0.6924,
+      "y2": 0.1664
+    },
+    "cheek": {
+      "x1": 0.3075,
+      "y1": 0.2886,
+      "x2": 0.7025,
+      "y2": 0.3051
+    },
+    "jaw": {
+      "x1": 0.325,
+      "y1": 0.4007,
+      "x2": 0.6625,
+      "y2": 0.4154
+    },
+    "source": "preset"
+  }
+};
+
+  var SAMPLE_GUIDES = SAMPLE_GUIDES_BY_SHAPE.Oval;
 
   function svgDataUri(svg) {
     return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
@@ -488,7 +2103,7 @@
     faceLandmarkerPromise = new Promise(function (resolve, reject) {
       var timer = setTimeout(function () {
         reject(new Error('MediaPipe timeout'));
-      }, 8000);
+      }, 30000);
 
       import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm')
         .then(function (vision) {
@@ -519,7 +2134,135 @@
     return faceLandmarkerPromise;
   }
 
-  function extractFromMediaPipeLandmarks(lm, imgW, imgH) {
+  function detectHairlineOnImage(imgEl, lm68, fallbackTop, fallbackLeft, fallbackRight) {
+    try {
+      if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return null;
+      var scale = Math.min(1, 360 / Math.max(imgEl.naturalWidth, imgEl.naturalHeight));
+      var w = Math.max(60, Math.round(imgEl.naturalWidth * scale));
+      var h = Math.max(60, Math.round(imgEl.naturalHeight * scale));
+      var c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      var ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(imgEl, 0, 0, w, h);
+      var data = ctx.getImageData(0, 0, w, h).data;
+
+      function px(x, y) {
+        var xi = Math.max(0, Math.min(w - 1, Math.round(x)));
+        var yi = Math.max(0, Math.min(h - 1, Math.round(y)));
+        var idx = (yi * w + xi) * 4;
+        var r = data[idx];
+        var g = data[idx + 1];
+        var b = data[idx + 2];
+        var yLum = 0.299 * r + 0.587 * g + 0.114 * b;
+        var cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+        var cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+        return { l: yLum, cr: cr, cb: cb };
+      }
+
+      var midBrow = {
+        x: (lm68[19].x + lm68[24].x) * 0.5 * w,
+        y: (lm68[19].y + lm68[24].y) * 0.5 * h
+      };
+      var chin = { x: lm68[8].x * w, y: lm68[8].y * h };
+      var faceH = Math.max(30, Math.hypot(midBrow.x - chin.x, midBrow.y - chin.y));
+      var faceW = Math.max(30, Math.hypot((lm68[16].x - lm68[0].x) * w, (lm68[16].y - lm68[0].y) * h));
+      var ux = (midBrow.x - chin.x) / faceH;
+      var uy = (midBrow.y - chin.y) / faceH;
+      var rx = -uy;
+      var ry = ux;
+
+      // Sample forehead skin color
+      var sx = midBrow.x + ux * (0.15 * faceH);
+      var sy = midBrow.y + uy * (0.15 * faceH);
+      var sw = Math.max(3, Math.round(faceW * 0.10));
+      var sh = Math.max(2, Math.round(faceH * 0.04));
+      var ls = [], crs = [], cbs = [];
+      for (var dy = -sh; dy <= sh; dy++) {
+        for (var dx = -sw; dx <= sw; dx++) {
+          var s = px(sx + dx, sy + dy);
+          ls.push(s.l); crs.push(s.cr); cbs.push(s.cb);
+        }
+      }
+      function meanStd(arr, minStd) {
+        var m = arr.reduce(function (a, b) { return a + b; }, 0) / arr.length;
+        var v = arr.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / arr.length;
+        return { m: m, s: Math.max(minStd, Math.sqrt(v)) };
+      }
+      var sL = meanStd(ls, 24);
+      var sCr = meanStd(crs, 10);
+      var sCb = meanStd(cbs, 10);
+
+      function isSkin(p) {
+        return (
+          Math.abs(p.cr - sCr.m) <= Math.max(16, 2.8 * sCr.s) &&
+          Math.abs(p.cb - sCb.m) <= Math.max(16, 2.8 * sCb.s) &&
+          p.l >= Math.max(20, sL.m - 2.6 * sL.s) &&
+          p.l <= Math.min(255, sL.m + 3.0 * sL.s)
+        );
+      }
+
+      function scanCol(baseX, baseY, fallbackD) {
+        var dMin = 0.13 * faceH;
+        var dMax = 0.56 * faceH;
+        var step = Math.max(1, faceH / 90);
+        var strip = Math.max(2, Math.round(faceW * 0.025));
+        var ds = [], fracs = [], lums = [];
+        for (var d = dMin; d <= dMax; d += step) {
+          var cx = baseX + ux * d;
+          var cy = baseY + uy * d;
+          var skinCnt = 0, totCnt = 0, lumSum = 0;
+          for (var off = -strip; off <= strip; off++) {
+            var p = px(cx + rx * off, cy + ry * off);
+            if (isSkin(p)) skinCnt++;
+            lumSum += p.l;
+            totCnt++;
+          }
+          ds.push(d);
+          fracs.push(skinCnt / totCnt);
+          lums.push(lumSum / totCnt);
+        }
+        var look = Math.max(3, Math.round((0.08 * faceH) / step));
+        for (var i = 0; i < ds.length - look; i++) {
+          if (fracs[i] < 0.5) {
+            var fut = 0;
+            for (var k = 0; k < look; k++) fut += fracs[i + k];
+            if (fut / look < 0.4) {
+              var best = i;
+              var bestGrad = -1;
+              for (var gIdx = Math.max(1, i - 2); gIdx < Math.min(ds.length - 1, i + 3); gIdx++) {
+                var grad = Math.abs(lums[gIdx + 1] - lums[gIdx - 1]);
+                if (grad > bestGrad) { bestGrad = grad; best = gIdx; }
+              }
+              return ds[best];
+            }
+          }
+        }
+        return fallbackD;
+      }
+
+      var bL = { x: (lm68[19].x + lm68[20].x) * 0.5 * w, y: (lm68[19].y + lm68[20].y) * 0.5 * h };
+      var bC = midBrow;
+      var bR = { x: (lm68[23].x + lm68[24].x) * 0.5 * w, y: (lm68[23].y + lm68[24].y) * 0.5 * h };
+
+      var fbD = Math.max(0.24 * faceH, Math.min(0.45 * faceH, Math.hypot(fallbackTop.x * w - bC.x, fallbackTop.y * h - bC.y)));
+      var dL = scanCol(bL.x, bL.y, fbD);
+      var dC = scanCol(bC.x, bC.y, fbD);
+      var dR = scanCol(bR.x, bR.y, fbD);
+
+      function toNorm(bx, by, dVal) {
+        return {
+          x: Math.max(0.02, Math.min(0.98, (bx + ux * dVal) / w)),
+          y: Math.max(0.02, Math.min(0.98, (by + uy * dVal) / h))
+        };
+      }
+      return [toNorm(bL.x, bL.y, dL), toNorm(bC.x, bC.y, dC), toNorm(bR.x, bR.y, dR)];
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function extractFromMediaPipeLandmarks(lm, imgW, imgH, imgEl) {
     var topRaw = lm[10];
     var chin = lm[152];
     var fL = lm[54];
@@ -529,12 +2272,12 @@
     var jL = lm[172];
     var jR = lm[397];
 
-    // Extend top landmark ~21% along chin->forehead axis to reach hairline (trichion)
+    // lm[10] is near top of forehead; only slight 4% extension as baseline fallback
     var dxAxis = topRaw.x - chin.x;
     var dyAxis = topRaw.y - chin.y;
     var top = {
-      x: Math.max(0.02, Math.min(0.98, topRaw.x + dxAxis * 0.21)),
-      y: Math.max(0.02, Math.min(0.98, topRaw.y + dyAxis * 0.21))
+      x: Math.max(0.02, Math.min(0.98, topRaw.x + dxAxis * 0.04)),
+      y: Math.max(0.02, Math.min(0.98, topRaw.y + dyAxis * 0.04))
     };
 
     var midBrow = {
@@ -579,6 +2322,12 @@
         return pt ? { x: pt.x, y: pt.y } : null;
       })
       .filter(Boolean);
+
+    var scannedHairline = imgEl ? detectHairlineOnImage(imgEl, landmarks69, top, hlLeft, hlRight) : null;
+    if (scannedHairline) {
+      hairlinePts = scannedHairline;
+      top = scannedHairline[1];
+    }
     landmarks69.push(top);
 
     var landmarks71Px = landmarks69.slice(0, 68).concat(hairlinePts).map(function (pt) {
@@ -789,16 +2538,30 @@
       }
     }
 
-    var scoresMap = {};
-    m.classes.forEach(function (clsName, cIdx2) {
-      scoresMap[String(clsName).toLowerCase()] = Math.round((expVals[cIdx2] / expSum) * 1000) / 10;
+    var topKey = String(m.classes[bestIdx]);
+    var list = m.classes.map(function (clsName, cIdx2) {
+      var kName = String(clsName);
+      var pct = Math.round((expVals[cIdx2] / expSum) * 1000) / 10;
+      return {
+        key: kName,
+        name: (SHAPES[kName] && SHAPES[kName].label) ? SHAPES[kName].label : kName,
+        pct: pct,
+        active: cIdx2 === bestIdx
+      };
     });
 
-    var topKey = String(m.classes[bestIdx]).toLowerCase();
+    list.sort(function (a, b) {
+      if (a.active !== b.active) return a.active ? -1 : 1;
+      return b.pct - a.pct;
+    });
+
+    var totalPct = list.reduce(function (acc2, item) { return acc2 + item.pct; }, 0);
+    list[0].pct = Math.round((list[0].pct + (100 - totalPct)) * 10) / 10;
+
     return {
       topShape: topKey,
-      confidence: Math.max(55, Math.min(98.5, scoresMap[topKey])),
-      scores: scoresMap
+      confidence: list[0].pct,
+      scores: list
     };
   }
 
@@ -941,7 +2704,8 @@
         return extractFromMediaPipeLandmarks(
           res.faceLandmarks[0],
           imgEl.naturalWidth || 600,
-          imgEl.naturalHeight || 800
+          imgEl.naturalHeight || 800,
+          imgEl
         );
       }
       return null;
@@ -1104,8 +2868,9 @@
     });
   }
 
-  function renderProportionOverlay(imgEl, svgEl, guides, showLandmarks69) {
+  function renderProportionOverlay(imgEl, svgEl, guides, showLandmarks69, showGuides) {
     if (!imgEl || !svgEl || !guides) return;
+    if (showGuides === undefined) showGuides = true;
     var cw = imgEl.clientWidth;
     var ch = imgEl.clientHeight;
     var natW = imgEl.naturalWidth;
@@ -1149,32 +2914,34 @@
       return node;
     }
 
-    // Center symmetry axis
-    svgEl.appendChild(
-      el('line', {
-        x1: pTop.x.toFixed(1),
-        y1: pTop.y.toFixed(1),
-        x2: pChin.x.toFixed(1),
-        y2: pChin.y.toFixed(1),
-        stroke: '#FF94C8',
-        'stroke-width': '1.6',
-        'stroke-dasharray': '5 5'
-      })
-    );
-
-    // Top & chin points
-    [pTop, pChin].forEach(function (pt) {
+    if (showGuides) {
+      // Center symmetry axis
       svgEl.appendChild(
-        el('circle', {
-          cx: pt.x.toFixed(1),
-          cy: pt.y.toFixed(1),
-          r: '3.2',
-          fill: '#FF94C8',
-          stroke: '#272326',
-          'stroke-width': '1'
+        el('line', {
+          x1: pTop.x.toFixed(1),
+          y1: pTop.y.toFixed(1),
+          x2: pChin.x.toFixed(1),
+          y2: pChin.y.toFixed(1),
+          stroke: '#FF94C8',
+          'stroke-width': '1.6',
+          'stroke-dasharray': '5 5'
         })
       );
-    });
+
+      // Top & chin points
+      [pTop, pChin].forEach(function (pt) {
+        svgEl.appendChild(
+          el('circle', {
+            cx: pt.x.toFixed(1),
+            cy: pt.y.toFixed(1),
+            r: '3.2',
+            fill: '#FF94C8',
+            stroke: '#272326',
+            'stroke-width': '1'
+          })
+        );
+      });
+    }
 
     function drawBand(p1, p2, label, strokeColor, isPrimary) {
       svgEl.appendChild(
@@ -1237,9 +3004,11 @@
       );
     }
 
-    drawBand(f1, f2, 'Dahi', '#FFD6E8', false);
-    drawBand(c1, c2, 'Pipi', '#FF94C8', true);
-    drawBand(j1, j2, 'Rahang', '#FFD6E8', false);
+    if (showGuides) {
+      drawBand(f1, f2, 'Dahi', '#FFD6E8', false);
+      drawBand(c1, c2, 'Pipi', '#FF94C8', true);
+      drawBand(j1, j2, 'Rahang', '#FFD6E8', false);
+    }
 
     if (showLandmarks69) {
       if (Array.isArray(guides.landmarks69)) {
@@ -1376,6 +3145,7 @@
     SAMPLE_PHOTO_URL: SAMPLE_PHOTO_URL,
     DATASET_SAMPLES: DATASET_SAMPLES,
     SAMPLE_GUIDES: SAMPLE_GUIDES,
+    SAMPLE_GUIDES_BY_SHAPE: SAMPLE_GUIDES_BY_SHAPE,
     SHAPES: SHAPES,
     getShapeParam: getShapeParam,
     getStoredAnalysis: getStoredAnalysis,

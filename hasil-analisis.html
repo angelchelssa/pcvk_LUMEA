@@ -226,8 +226,8 @@ k<!DOCTYPE html>
 
   </div>
 
-  <script src="js/svm_model.js?v=6"></script>
-  <script src="js/shared.js?v=6"></script>
+  <script src="js/svm_model.js?v=11"></script>
+  <script src="js/shared.js?v=11"></script>
   <script>
     (function () {
       var LUMEA = window.LUMEA;
@@ -248,22 +248,33 @@ k<!DOCTYPE html>
       } catch (e) {}
 
       var storedAnalysis = LUMEA ? LUMEA.getStoredAnalysis() : null;
-      var activeGuides = (storedAnalysis && storedAnalysis.guides)
+      var explicitShape = LUMEA ? LUMEA.getShapeParam() : null;
+      var forceSample = new URLSearchParams(window.location.search).get('sample') === '1';
+      var activeGuides = (!forceSample && storedAnalysis && storedAnalysis.guides)
         ? storedAnalysis.guides
         : (LUMEA ? LUMEA.SAMPLE_GUIDES : null);
       var showLandmarks69 = false;
+      var showGuides = false;
 
-      function drawGuidesIfVisible() {
-        if (LUMEA && activeGuides && !guideOverlay.classList.contains('hidden')) {
-          LUMEA.renderProportionOverlay(resultPhoto, guideOverlay, activeGuides, showLandmarks69);
+      function syncOverlayVisibility() {
+        var visible = showLandmarks69 || showGuides;
+        guideOverlay.classList.toggle('hidden', !visible);
+        if (visible && LUMEA && activeGuides) {
+          LUMEA.renderProportionOverlay(resultPhoto, guideOverlay, activeGuides, showLandmarks69, showGuides);
+        } else {
+          guideOverlay.innerHTML = '';
         }
       }
 
+      function drawGuidesIfVisible() {
+        syncOverlayVisibility();
+      }
+
       function setGuideVisible(visible) {
-        guideOverlay.classList.toggle('hidden', !visible);
-        toggleGuideBtn.setAttribute('aria-pressed', visible ? 'true' : 'false');
-        toggleGuideBtn.classList.toggle('border-dark-primary', visible);
-        if (visible) drawGuidesIfVisible();
+        showGuides = Boolean(visible);
+        toggleGuideBtn.setAttribute('aria-pressed', showGuides ? 'true' : 'false');
+        toggleGuideBtn.classList.toggle('border-dark-primary', showGuides);
+        syncOverlayVisibility();
       }
 
       if (toggleLandmarksBtn) {
@@ -271,11 +282,7 @@ k<!DOCTYPE html>
           showLandmarks69 = !showLandmarks69;
           toggleLandmarksBtn.setAttribute('aria-pressed', showLandmarks69 ? 'true' : 'false');
           toggleLandmarksBtn.classList.toggle('border-dark-primary', showLandmarks69);
-          if (guideOverlay.classList.contains('hidden')) {
-            setGuideVisible(true);
-          } else {
-            drawGuidesIfVisible();
-          }
+          syncOverlayVisibility();
         });
       }
 
@@ -300,14 +307,28 @@ k<!DOCTYPE html>
       applyPcvkMetadata(storedAnalysis);
 
       function loadDatasetPreviewForShape(shapeKey) {
-        if (!window.fetch || window.location.protocol === 'file:') return;
+        var matchedGuide = null;
+        if (LUMEA && LUMEA.SAMPLE_GUIDES_BY_SHAPE) {
+          var guideKey = Object.keys(LUMEA.SAMPLE_GUIDES_BY_SHAPE).find(function (k) {
+            return k.toLowerCase() === String(shapeKey).toLowerCase();
+          });
+          if (guideKey) matchedGuide = LUMEA.SAMPLE_GUIDES_BY_SHAPE[guideKey];
+        }
+        if (matchedGuide) {
+          activeGuides = matchedGuide;
+          if (toggleLandmarksBtn) {
+            toggleLandmarksBtn.classList.remove('hidden');
+          }
+          drawGuidesIfVisible();
+        }
         var sampleEntry = LUMEA && Array.isArray(LUMEA.DATASET_SAMPLES)
-          ? LUMEA.DATASET_SAMPLES.find(function (s) { return s.shape === shapeKey; })
+          ? LUMEA.DATASET_SAMPLES.find(function (s) { return s.shape.toLowerCase() === String(shapeKey).toLowerCase(); })
           : null;
         if (sampleEntry) {
           delete resultPhoto.dataset.fallbackApplied;
           resultPhoto.src = sampleEntry.url;
         }
+        if (!window.fetch || window.location.protocol === 'file:') return;
         window.fetch('/api/dataset-preview?shape=' + encodeURIComponent(shapeKey))
           .then(function (resp) { return resp.ok ? resp.json() : null; })
           .then(function (data) {
@@ -325,7 +346,7 @@ k<!DOCTYPE html>
           .catch(function () {});
       }
 
-      if (savedPhoto) {
+      if (savedPhoto && !forceSample) {
         delete resultPhoto.dataset.fallbackApplied;
         resultPhoto.src = savedPhoto;
         if (storedAnalysis && storedAnalysis.guides) {
@@ -334,7 +355,7 @@ k<!DOCTYPE html>
       } else {
         if (demoNotice) demoNotice.classList.remove('hidden');
         if (photoStatusLabel) photoStatusLabel.textContent = 'Sampel Dataset PCVK';
-        loadDatasetPreviewForShape(LUMEA ? LUMEA.resolveActiveShape() : 'Oval');
+        loadDatasetPreviewForShape(explicitShape || (LUMEA ? LUMEA.resolveActiveShape() : 'Oval'));
       }
 
       function syncGuidesFromPhoto() {
@@ -364,7 +385,7 @@ k<!DOCTYPE html>
 
       if (toggleGuideBtn && guideOverlay) {
         toggleGuideBtn.addEventListener('click', function () {
-          setGuideVisible(guideOverlay.classList.contains('hidden'));
+          setGuideVisible(!showGuides);
         });
       }
 
