@@ -226,8 +226,7 @@ k<!DOCTYPE html>
 
   </div>
 
-  <script src="js/svm_model.js?v=11"></script>
-  <script src="js/shared.js?v=11"></script>
+  <script src="js/shared.js?v=12"></script>
   <script>
     (function () {
       var LUMEA = window.LUMEA;
@@ -359,20 +358,7 @@ k<!DOCTYPE html>
       }
 
       function syncGuidesFromPhoto() {
-        if (LUMEA && (!storedAnalysis || !storedAnalysis.guides) && resultPhoto.naturalWidth > 0) {
-          LUMEA.detectFaceGuides(resultPhoto)
-            .then(function (mpResult) {
-              if (mpResult && mpResult.guides) {
-                activeGuides = mpResult.guides;
-              }
-              drawGuidesIfVisible();
-            })
-            .catch(function () {
-              drawGuidesIfVisible();
-            });
-        } else {
-          drawGuidesIfVisible();
-        }
+        drawGuidesIfVisible();
       }
 
       resultPhoto.addEventListener('load', syncGuidesFromPhoto);

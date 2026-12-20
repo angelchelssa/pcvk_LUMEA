@@ -217,7 +217,7 @@
                 <div class="w-10 h-10 rounded-full border-2 border-accent-teal-container border-t-accent-teal animate-spin shrink-0" aria-hidden="true"></div>
                 <div class="flex flex-col gap-0.5 flex-1">
                   <span id="loadingStageTitle" class="font-title text-title-md text-light-primary">1/4 · Deteksi 68 Landmark Wajah...</span>
-                  <span id="loadingStageDesc" class="font-body text-body-md text-light-on-surface-variant">Menjalankan MediaPipe Face Landmarker pada citra wajah.</span>
+                  <span id="loadingStageDesc" class="font-body text-body-md text-light-on-surface-variant">Menjalankan Dlib Face Detector & 68 Facial Landmarks di server Flask.</span>
                 </div>
               </div>
               <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
@@ -300,8 +300,7 @@
 
   </div>
 
-  <script src="js/svm_model.js?v=11"></script>
-  <script src="js/shared.js?v=11"></script>
+  <script src="js/shared.js?v=12"></script>
   <script>
     (function () {
       if (window.LUMEA) window.LUMEA.initCommonUI();
@@ -415,29 +414,11 @@
         pCtx.drawImage(cameraVideo, 0, 0, targetW, targetH);
         var frameDataUrl = probeCanvas.toDataURL('image/jpeg', 0.65);
 
-        var checkPromise = (window.LUMEA && typeof window.LUMEA.detectFaceGuides === 'function')
-          ? window.LUMEA.detectFaceGuides(cameraVideo).then(function (mpRes) {
-              if (!mpRes || !mpRes.guides || !mpRes.guides.cheek || !mpRes.guides.top || !mpRes.guides.chin) {
-                return { aligned: false, hint: 'Wajah belum terdeteksi di bingkai' };
-              }
-              var g = mpRes.guides;
-              var cx = (g.cheek.x1 + g.cheek.x2) * 0.5;
-              var cy = (g.top.y + g.chin.y) * 0.5;
-              var fw = Math.abs(g.cheek.x2 - g.cheek.x1);
-              var fh = Math.abs(g.chin.y - g.top.y);
-              var centered = cx >= 0.30 && cx <= 0.70 && cy >= 0.25 && cy <= 0.72;
-              var sized = fw >= 0.20 && fw <= 0.72 && fh >= 0.26 && fh <= 0.85;
-              if (!centered) return { aligned: false, hint: 'Posisikan wajah di tengah lingkaran' };
-              if (!sized) return { aligned: false, hint: fw < 0.20 ? 'Dekatkan wajah ke kamera' : 'Jauhkan sedikit dari kamera' };
-              return { aligned: true, bbox: { cx: cx, cy: cy, w: fw } };
-            }).catch(function () {
-              return { aligned: false, hint: 'Posisikan wajah di bingkai' };
-            })
-          : fetch('/api/check-face', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ imageDataUrl: frameDataUrl })
-            }).then(function (resp) { return resp.json(); });
+        var checkPromise = fetch('/api/check-face', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ imageDataUrl: frameDataUrl })
+        }).then(function (resp) { return resp.json(); });
 
         checkPromise
           .then(function (data) {
@@ -663,10 +644,10 @@
         var stageDesc = document.getElementById('loadingStageDesc');
         var progressBar = document.getElementById('loadingProgressBar');
         var stages = [
-          { t: '1/4 · Deteksi 68 Landmark Wajah...', d: 'Menjalankan MediaPipe Face Landmarker pada citra wajah.', w: '25%' },
-          { t: '2/4 · Preprocessing & Canny Hairline...', d: 'Grayscale, Histogram Eq, HSV/YCrCb Masking & Canny Edge.', w: '55%' },
-          { t: '3/4 · Ekstraksi 26 Fitur Geometris...', d: 'Menghitung rasio wajah, sudut rahang & kelengkungan hairline.', w: '80%' },
-          { t: '4/4 · Klasifikasi SVM RBF...', d: 'StandardScaler & One-vs-One Voting terhadap 1.673 Support Vectors.', w: '95%' }
+          { t: '1/4 · Deteksi Wajah & 68 Landmark (Dlib)...', d: 'Grayscale, Dlib HOG detector & shape_predictor di server Flask.', w: '25%' },
+          { t: '2/4 · Preprocessing & Canny Hairline...', d: 'Grayscale, Histogram Eq, Dynamic HSV Skin Mask & Canny Edge.', w: '55%' },
+          { t: '3/4 · Ekstraksi 26 Fitur Geometris...', d: 'Menghitung rasio wajah, sudut rahang & kontur 3 titik hairline.', w: '80%' },
+          { t: '4/4 · Klasifikasi SVM RBF...', d: 'StandardScaler & SVM RBF dari model_svm_bentuk_wajah.joblib.', w: '95%' }
         ];
         var stageIdx = 0;
         if (stageTitle && stageDesc && progressBar) {
