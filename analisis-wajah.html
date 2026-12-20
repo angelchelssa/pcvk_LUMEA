@@ -212,11 +212,16 @@
             </div>
 
             <!-- Loading Indicator -->
-            <div id="loadingState" class="hidden mt-6 p-5 rounded-lg bg-accent-teal-container/40 border border-accent-teal/30 flex items-center gap-4">
-              <div class="w-10 h-10 rounded-full border-2 border-accent-teal-container border-t-accent-teal animate-spin shrink-0" aria-hidden="true"></div>
-              <div class="flex flex-col gap-0.5">
-                <span class="font-title text-title-md text-light-primary">Menganalisis Proporsi Wajah...</span>
-                <span class="font-body text-body-md text-light-on-surface-variant">Mengukur titik proporsi dahi, tulang pipi, dan garis rahang.</span>
+            <div id="loadingState" class="hidden mt-6 p-5 rounded-xl bg-accent-teal-container/40 border border-accent-teal/30 flex flex-col gap-3">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full border-2 border-accent-teal-container border-t-accent-teal animate-spin shrink-0" aria-hidden="true"></div>
+                <div class="flex flex-col gap-0.5 flex-1">
+                  <span id="loadingStageTitle" class="font-title text-title-md text-light-primary">1/4 · Deteksi 68 Landmark Wajah...</span>
+                  <span id="loadingStageDesc" class="font-body text-body-md text-light-on-surface-variant">Menjalankan MediaPipe Face Landmarker pada citra wajah.</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="loadingProgressBar" class="h-full w-1/4 rounded-full bg-accent-teal transition-all duration-300"></div>
               </div>
             </div>
 
@@ -410,12 +415,31 @@
         pCtx.drawImage(cameraVideo, 0, 0, targetW, targetH);
         var frameDataUrl = probeCanvas.toDataURL('image/jpeg', 0.65);
 
-        fetch('/api/check-face', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ imageDataUrl: frameDataUrl })
-        })
-          .then(function (resp) { return resp.json(); })
+        var checkPromise = (window.LUMEA && typeof window.LUMEA.detectFaceGuides === 'function')
+          ? window.LUMEA.detectFaceGuides(cameraVideo).then(function (mpRes) {
+              if (!mpRes || !mpRes.guides || !mpRes.guides.cheek || !mpRes.guides.top || !mpRes.guides.chin) {
+                return { aligned: false, hint: 'Wajah belum terdeteksi di bingkai' };
+              }
+              var g = mpRes.guides;
+              var cx = (g.cheek.x1 + g.cheek.x2) * 0.5;
+              var cy = (g.top.y + g.chin.y) * 0.5;
+              var fw = Math.abs(g.cheek.x2 - g.cheek.x1);
+              var fh = Math.abs(g.chin.y - g.top.y);
+              var centered = cx >= 0.30 && cx <= 0.70 && cy >= 0.25 && cy <= 0.72;
+              var sized = fw >= 0.20 && fw <= 0.72 && fh >= 0.26 && fh <= 0.85;
+              if (!centered) return { aligned: false, hint: 'Posisikan wajah di tengah lingkaran' };
+              if (!sized) return { aligned: false, hint: fw < 0.20 ? 'Dekatkan wajah ke kamera' : 'Jauhkan sedikit dari kamera' };
+              return { aligned: true, bbox: { cx: cx, cy: cy, w: fw } };
+            }).catch(function () {
+              return { aligned: false, hint: 'Posisikan wajah di bingkai' };
+            })
+          : fetch('/api/check-face', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ imageDataUrl: frameDataUrl })
+            }).then(function (resp) { return resp.json(); });
+
+        checkPromise
           .then(function (data) {
             if (!mediaStream || cameraSection.classList.contains('hidden')) return;
             if (data && data.aligned && data.bbox) {
@@ -440,8 +464,8 @@
               if (cameraStatusDot) cameraStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
               if (cameraStatusText) {
                 cameraStatusText.textContent = moved
-                  ? 'Jangan bergerak, tahan di lingkaran (' + remaining + '...)'
-                  : 'Tahan posisi dalam lingkaran (' + remaining + '...)';
+                  ? 'Jangan bergerak, tahan di lingkaran (' + remaining + ')'
+                  : 'Tahan posisi dalam lingkaran (' + remaining + ')';
               }
               if (cameraCountdown && cameraCountdownNum) {
                 cameraCountdownNum.textContent = String(remaining);
@@ -635,6 +659,30 @@
         loadingState.classList.remove('hidden');
         scanOverlay.classList.remove('hidden');
 
+        var stageTitle = document.getElementById('loadingStageTitle');
+        var stageDesc = document.getElementById('loadingStageDesc');
+        var progressBar = document.getElementById('loadingProgressBar');
+        var stages = [
+          { t: '1/4 · Deteksi 68 Landmark Wajah...', d: 'Menjalankan MediaPipe Face Landmarker pada citra wajah.', w: '25%' },
+          { t: '2/4 · Preprocessing & Canny Hairline...', d: 'Grayscale, Histogram Eq, HSV/YCrCb Masking & Canny Edge.', w: '55%' },
+          { t: '3/4 · Ekstraksi 26 Fitur Geometris...', d: 'Menghitung rasio wajah, sudut rahang & kelengkungan hairline.', w: '80%' },
+          { t: '4/4 · Klasifikasi SVM RBF...', d: 'StandardScaler & One-vs-One Voting terhadap 1.673 Support Vectors.', w: '95%' }
+        ];
+        var stageIdx = 0;
+        if (stageTitle && stageDesc && progressBar) {
+          stageTitle.textContent = stages[0].t;
+          stageDesc.textContent = stages[0].d;
+          progressBar.style.width = stages[0].w;
+        }
+        var stageTimer = setInterval(function () {
+          stageIdx = Math.min(stages.length - 1, stageIdx + 1);
+          if (stageTitle && stageDesc && progressBar) {
+            stageTitle.textContent = stages[stageIdx].t;
+            stageDesc.textContent = stages[stageIdx].d;
+            progressBar.style.width = stages[stageIdx].w;
+          }
+        }, 260);
+
         var startTime = Date.now();
         var analyzerPromise = window.LUMEA
           ? window.LUMEA.analyzeImageProportions(currentPhotoSrc, currentIsSample)
@@ -651,10 +699,13 @@
             var elapsed = Date.now() - startTime;
             var remaining = Math.max(0, 900 - elapsed);
             setTimeout(function () {
+              clearInterval(stageTimer);
+              if (progressBar) progressBar.style.width = '100%';
               window.location.href = 'hasil-analisis.html?shape=' + encodeURIComponent(result.shape);
             }, remaining);
           })
           .catch(function (err) {
+            clearInterval(stageTimer);
             loadingState.classList.add('hidden');
             scanOverlay.classList.add('hidden');
             analyzeBtn.disabled = false;

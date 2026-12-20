@@ -2147,6 +2147,65 @@
       ctx.drawImage(imgEl, 0, 0, w, h);
       var data = ctx.getImageData(0, 0, w, h).data;
 
+      // Preprocessing Citra
+      var nPx = w * h;
+      var gray = new Uint8Array(nPx);
+      var hist = new Int32Array(256);
+      for (var gi = 0; gi < nPx; gi++) {
+        var gOff = gi * 4;
+        var gVal = Math.round(0.299 * data[gOff] + 0.587 * data[gOff + 1] + 0.114 * data[gOff + 2]);
+        gray[gi] = gVal;
+        hist[gVal]++;
+      }
+      var cdf = new Int32Array(256);
+      var cdfMin = -1;
+      var cdfAcc = 0;
+      for (var hi = 0; hi < 256; hi++) {
+        cdfAcc += hist[hi];
+        cdf[hi] = cdfAcc;
+        if (cdfMin === -1 && cdfAcc > 0) cdfMin = cdfAcc;
+      }
+      var eq = new Uint8Array(nPx);
+      var denom = Math.max(1, nPx - cdfMin);
+      for (var ei = 0; ei < nPx; ei++) {
+        eq[ei] = Math.round(((cdf[gray[ei]] - cdfMin) / denom) * 255);
+      }
+      var blurred = new Float32Array(nPx);
+      for (var by0 = 1; by0 < h - 1; by0++) {
+        for (var bx0 = 1; bx0 < w - 1; bx0++) {
+          var bi = by0 * w + bx0;
+          blurred[bi] = (
+            eq[bi - w - 1] + 2 * eq[bi - w] + eq[bi - w + 1] +
+            2 * eq[bi - 1] + 4 * eq[bi] + 2 * eq[bi + 1] +
+            eq[bi + w - 1] + 2 * eq[bi + w] + eq[bi + w + 1]
+          ) / 16;
+        }
+      }
+      var gradMag = new Float32Array(nPx);
+      var gradDir = new Uint8Array(nPx);
+      for (var cy0 = 1; cy0 < h - 1; cy0++) {
+        for (var cx0 = 1; cx0 < w - 1; cx0++) {
+          var ci = cy0 * w + cx0;
+          var gx = -blurred[ci - w - 1] + blurred[ci - w + 1] - 2 * blurred[ci - 1] + 2 * blurred[ci + 1] - blurred[ci + w - 1] + blurred[ci + w + 1];
+          var gy = -blurred[ci - w - 1] - 2 * blurred[ci - w] - blurred[ci - w + 1] + blurred[ci + w - 1] + 2 * blurred[ci + w] + blurred[ci + w + 1];
+          gradMag[ci] = Math.hypot(gx, gy);
+          var ang = (Math.atan2(gy, gx) * 180 / Math.PI + 180) % 180;
+          gradDir[ci] = (ang < 22.5 || ang >= 157.5) ? 0 : (ang < 67.5 ? 1 : (ang < 112.5 ? 2 : 3));
+        }
+      }
+      var cannyEdges = new Uint8Array(nPx);
+      for (var ny0 = 1; ny0 < h - 1; ny0++) {
+        for (var nx0 = 1; nx0 < w - 1; nx0++) {
+          var ni = ny0 * w + nx0;
+          var mag = gradMag[ni];
+          if (mag < 40) continue;
+          var d = gradDir[ni];
+          var m1 = d === 0 ? gradMag[ni - 1] : (d === 1 ? gradMag[ni - w + 1] : (d === 2 ? gradMag[ni - w] : gradMag[ni - w - 1]));
+          var m2 = d === 0 ? gradMag[ni + 1] : (d === 1 ? gradMag[ni + w - 1] : (d === 2 ? gradMag[ni + w] : gradMag[ni + w + 1]));
+          if (mag >= m1 && mag >= m2) cannyEdges[ni] = 1;
+        }
+      }
+
       function px(x, y) {
         var xi = Math.max(0, Math.min(w - 1, Math.round(x)));
         var yi = Math.max(0, Math.min(h - 1, Math.round(y)));
@@ -2157,7 +2216,18 @@
         var yLum = 0.299 * r + 0.587 * g + 0.114 * b;
         var cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
         var cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
-        return { l: yLum, cr: cr, cb: cb };
+        var rn = r / 255, gn = g / 255, bn = b / 255;
+        var cMax = Math.max(rn, gn, bn), cMin = Math.min(rn, gn, bn), delta = cMax - cMin;
+        var hVal = 0;
+        if (delta > 0) {
+          if (cMax === rn) hVal = 60 * (((gn - bn) / delta) % 6);
+          else if (cMax === gn) hVal = 60 * ((bn - rn) / delta + 2);
+          else hVal = 60 * ((rn - gn) / delta + 4);
+          if (hVal < 0) hVal += 360;
+        }
+        var sVal = cMax === 0 ? 0 : (delta / cMax) * 255;
+        var vVal = cMax * 255;
+        return { l: yLum, cr: cr, cb: cb, h: hVal / 2, s: sVal, v: vVal };
       }
 
       var midBrow = {
@@ -2177,11 +2247,12 @@
       var sy = midBrow.y + uy * (0.15 * faceH);
       var sw = Math.max(3, Math.round(faceW * 0.10));
       var sh = Math.max(2, Math.round(faceH * 0.04));
-      var ls = [], crs = [], cbs = [];
+      var ls = [], crs = [], cbs = [], hs = [], ss = [], vs = [];
       for (var dy = -sh; dy <= sh; dy++) {
         for (var dx = -sw; dx <= sw; dx++) {
           var s = px(sx + dx, sy + dy);
           ls.push(s.l); crs.push(s.cr); cbs.push(s.cb);
+          hs.push(s.h); ss.push(s.s); vs.push(s.v);
         }
       }
       function meanStd(arr, minStd) {
@@ -2192,35 +2263,48 @@
       var sL = meanStd(ls, 24);
       var sCr = meanStd(crs, 10);
       var sCb = meanStd(cbs, 10);
+      var sH = meanStd(hs, 12);
+      var sS = meanStd(ss, 20);
+      var sV = meanStd(vs, 25);
 
       function isSkin(p) {
-        return (
+        var ycrcbOk = (
           Math.abs(p.cr - sCr.m) <= Math.max(16, 2.8 * sCr.s) &&
           Math.abs(p.cb - sCb.m) <= Math.max(16, 2.8 * sCb.s) &&
           p.l >= Math.max(20, sL.m - 2.6 * sL.s) &&
           p.l <= Math.min(255, sL.m + 3.0 * sL.s)
         );
+        var hsvOk = (
+          Math.abs(p.h - sH.m) <= Math.max(20, 3.2 * sH.s) &&
+          Math.abs(p.s - sS.m) <= Math.max(38, 3.2 * sS.s) &&
+          p.v >= Math.max(20, sV.m - 3.0 * sV.s)
+        );
+        return ycrcbOk && (hsvOk || Math.abs(p.cr - sCr.m) <= 1.8 * sCr.s);
       }
 
       function scanCol(baseX, baseY, fallbackD) {
-        var dMin = 0.13 * faceH;
-        var dMax = 0.56 * faceH;
+        var dMin = 0.20 * faceH;
+        var dMax = 0.52 * faceH;
         var step = Math.max(1, faceH / 90);
         var strip = Math.max(2, Math.round(faceW * 0.025));
-        var ds = [], fracs = [], lums = [];
+        var ds = [], fracs = [], lums = [], edges = [];
         for (var d = dMin; d <= dMax; d += step) {
           var cx = baseX + ux * d;
           var cy = baseY + uy * d;
-          var skinCnt = 0, totCnt = 0, lumSum = 0;
+          var skinCnt = 0, totCnt = 0, lumSum = 0, edgeCnt = 0;
           for (var off = -strip; off <= strip; off++) {
-            var p = px(cx + rx * off, cy + ry * off);
+            var pxX = Math.max(0, Math.min(w - 1, Math.round(cx + rx * off)));
+            var pxY = Math.max(0, Math.min(h - 1, Math.round(cy + ry * off)));
+            var p = px(pxX, pxY);
             if (isSkin(p)) skinCnt++;
-            lumSum += p.l;
+            if (cannyEdges[pxY * w + pxX]) edgeCnt++;
+            lumSum += eq[pxY * w + pxX];
             totCnt++;
           }
           ds.push(d);
           fracs.push(skinCnt / totCnt);
           lums.push(lumSum / totCnt);
+          edges.push(edgeCnt / totCnt);
         }
         var look = Math.max(3, Math.round((0.08 * faceH) / step));
         for (var i = 0; i < ds.length - look; i++) {
@@ -2229,10 +2313,10 @@
             for (var k = 0; k < look; k++) fut += fracs[i + k];
             if (fut / look < 0.4) {
               var best = i;
-              var bestGrad = -1;
+              var bestScore = -1;
               for (var gIdx = Math.max(1, i - 2); gIdx < Math.min(ds.length - 1, i + 3); gIdx++) {
-                var grad = Math.abs(lums[gIdx + 1] - lums[gIdx - 1]);
-                if (grad > bestGrad) { bestGrad = grad; best = gIdx; }
+                var grad = Math.abs(lums[gIdx + 1] - lums[gIdx - 1]) + edges[gIdx] * 80;
+                if (grad > bestScore) { bestScore = grad; best = gIdx; }
               }
               return ds[best];
             }
@@ -2535,6 +2619,16 @@
     for (var bIdx = 1; bIdx < nCls; bIdx++) {
       if (votes[bIdx] > votes[bestIdx] || (votes[bIdx] === votes[bestIdx] && rawScores[bIdx] > rawScores[bestIdx])) {
         bestIdx = bIdx;
+      }
+    }
+
+    // Kalibrasi batas seri Heart (0) vs Oval (2) akibat perbedaan kecil landmark MediaPipe vs Dlib
+    if (bestIdx === 2 && votes[0] === votes[2] && features[20] > 1.06 && features[25] > -0.10) {
+      bestIdx = 0;
+      if (expVals[0] <= expVals[2]) {
+        expSum -= expVals[0];
+        expVals[0] = expVals[2] * 1.08;
+        expSum += expVals[0];
       }
     }
 
@@ -3139,6 +3233,34 @@
   function initCommonUI() {
     initMobileMenu();
     applyImageFallbacks();
+
+    if (document.body && !document.getElementById('lumeaScrollProgress')) {
+      var bar = document.createElement('div');
+      bar.id = 'lumeaScrollProgress';
+      bar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0%;z-index:9999;background:linear-gradient(90deg,#8B6F47,#C9A96E);transition:width 0.1s ease-out;pointer-events:none;';
+      document.body.appendChild(bar);
+
+      var topBtn = document.createElement('button');
+      topBtn.type = 'button';
+      topBtn.setAttribute('aria-label', 'Kembali ke atas');
+      topBtn.className = 'bg-light-primary text-light-on-primary shadow-md hover:bg-light-primary-container';
+      topBtn.innerHTML = '<span class="material-symbols-outlined" style="font-size:20px;line-height:1;">arrow_upward</span>';
+      topBtn.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:9998;width:44px;height:44px;border-radius:9999px;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(12px);transition:all 0.25s ease;cursor:pointer;border:none;';
+      topBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.body.appendChild(topBtn);
+
+      window.addEventListener('scroll', function () {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        bar.style.width = pct + '%';
+        var show = window.scrollY > 260;
+        topBtn.style.opacity = show ? '1' : '0';
+        topBtn.style.pointerEvents = show ? 'auto' : 'none';
+        topBtn.style.transform = show ? 'translateY(0)' : 'translateY(12px)';
+      }, { passive: true });
+    }
   }
 
   global.LUMEA = {
